@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Maragusan Court Reserve — Davao de Oro</title>
+<meta name="description" content="Book Zumba, Tennis, Volleyball, and Pickleball courts in Maragusan, Davao de Oro. Free, instant, conflict-free reservations."/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+:root{
+  --F:#14532d;--E:#166534;--J:#22c55e;--JL:#bbf7d0;
+  --G:#92400e;--GL:#fcd34d;
+  --I:#fafaf9;--W:#fff;--S:#e7e5e4;--M:#f5f5f4;
+  --K:#1c1917;--A:#78716c;--R:#991b1b;--RL:#fef2f2;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--I);color:var(--K);overflow-x:hidden;}
+.f{font-family:'Fraunces',serif;}
+
+/* ── BACKGROUND ─────────────────────────────── */
+.page-bg{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.page-bg::before{content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 0% 0%,rgba(34,197,94,.09),transparent 60%),
+    radial-gradient(ellipse 55% 50% at 100% 100%,rgba(146,64,14,.07),transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,rgba(34,197,94,.03),transparent 50%),
+    var(--I);}
+.page-bg::after{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(34,197,94,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(34,197,94,.04) 1px,transparent 1px);
+  background-size:52px 52px;}
+
+/* ── NAV ─────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:500;background:rgba(250,250,249,.93);
+  border-bottom:1px solid var(--S);backdrop-filter:blur(20px) saturate(1.5);
+  box-shadow:0 1px 10px rgba(0,0,0,.06);}
+.logo-box{width:37px;height:37px;border-radius:10px;background:var(--F);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:.88rem;
+  box-shadow:0 3px 12px rgba(20,83,45,.28);flex-shrink:0;}
+.nl{font-size:.81rem;font-weight:600;color:var(--A);padding:.4rem .72rem;
+  border-radius:8px;transition:all .15s;text-decoration:none;
+  display:flex;align-items:center;gap:5px;}
+.nl:hover,.nl.cur{color:var(--F);background:rgba(34,197,94,.08);}
+.nl.cta{background:var(--F);color:#fff!important;border-radius:9px;
+  box-shadow:0 3px 12px rgba(20,83,45,.25);}
+.nl.cta:hover{background:var(--E)!important;transform:translateY(-1px)!important;
+  box-shadow:0 6px 18px rgba(20,83,45,.3)!important;}
+.mob-toggle{display:none;width:36px;height:36px;border-radius:9px;
+  border:1.5px solid var(--S);background:#fff;cursor:pointer;
+  align-items:center;justify-content:center;color:var(--A);font-size:.85rem;}
+.mob-menu{display:none;flex-direction:column;gap:3px;
+  position:absolute;top:100%;left:0;right:0;
+  background:rgba(250,250,249,.97);border-bottom:1px solid var(--S);
+  padding:.75rem 1.25rem;backdrop-filter:blur(20px);}
+.mob-menu.open{display:flex;}
+@media(max-width:768px){.desk-nav{display:none!important;}.mob-toggle{display:flex!important;}}
+
+/* ── HERO ─────────────────────────────────────── */
+.hero{position:relative;z-index:10;padding:5.5rem 0 4rem;}
+.badge-live{display:inline-flex;align-items:center;gap:7px;
+  background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.28);
+  border-radius:50px;padding:.32rem .95rem;font-size:.68rem;font-weight:800;
+  letter-spacing:.09em;text-transform:uppercase;color:#16a34a;margin-bottom:1.5rem;}
+.dot-live{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5);}60%{box-shadow:0 0 0 6px rgba(34,197,94,0);}}
+.hero-h{font-size:clamp(2.9rem,6.5vw,5.2rem);line-height:1.04;font-weight:900;color:var(--F);margin-bottom:1.2rem;}
+.hero-h em{font-style:italic;color:var(--J);}
+.hero-sub{font-size:1rem;color:var(--A);line-height:1.78;max-width:470px;margin-bottom:2.25rem;}
+
+/* hero availability widget */
+.avail-card{background:#fff;border:1.5px solid var(--S);border-radius:22px;
+  padding:1.6rem;box-shadow:0 8px 32px rgba(0,0,0,.08);}
+.avail-row{display:flex;align-items:center;gap:10px;padding:.5rem .7rem;
+  border-radius:12px;transition:all .15s;text-decoration:none;cursor:pointer;}
+.avail-row:hover{transform:translateX(3px);}
+.avail-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;
+  justify-content:center;font-size:.85rem;flex-shrink:0;}
+
+/* ── SECTION LABELS ────────────────────────────── */
+.sec-eye{display:inline-flex;align-items:center;gap:6px;font-size:.67rem;
+  font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#16a34a;margin-bottom:.65rem;}
+.sec-h{font-family:'Fraunces',serif;font-size:clamp(2rem,4vw,2.9rem);font-weight:900;
+  color:var(--F);line-height:1.14;margin-bottom:.9rem;}
+.sec-p{color:var(--A);font-size:.93rem;line-height:1.72;}
+
+/* ── ROLE CARDS ─────────────────────────────────── */
+.role-card{border-radius:22px;padding:2rem;border:2px solid var(--S);
+  transition:all .25s;text-decoration:none;display:block;position:relative;overflow:hidden;}
+.role-card::before{content:'';position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(34,197,94,.04),transparent 60%);
+  opacity:0;transition:opacity .2s;}
+.role-card:hover{transform:translateY(-5px);}
+.role-card:hover::before{opacity:1;}
+.role-card.client{background:linear-gradient(150deg,#fff,#f0fdf4);border-color:#86efac;}
+.role-card.client:hover{border-color:var(--J);box-shadow:0 16px 48px rgba(34,197,94,.16);}
+.role-card.staff{background:linear-gradient(150deg,#fff,#fefce8);border-color:#fde68a;}
+.role-card.staff:hover{border-color:#fbbf24;box-shadow:0 16px 48px rgba(146,64,14,.13);}
+.role-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;
+  justify-content:center;font-size:1.35rem;margin-bottom:1.1rem;}
+.role-card.client .role-icon{background:rgba(34,197,94,.12);color:#16a34a;}
+.role-card.staff .role-icon{background:rgba(146,64,14,.1);color:var(--G);}
+.role-tag{display:inline-flex;align-items:center;gap:4px;font-size:.62rem;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;padding:.22rem .7rem;border-radius:20px;margin-bottom:.65rem;}
+.role-card.client .role-tag{background:#dcfce7;color:#15803d;}
+.role-card.staff .role-tag{background:#fef3c7;color:#92400e;}
+.role-card h3{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;color:var(--F);margin-bottom:.4rem;}
+.role-card p{font-size:.82rem;color:var(--A);line-height:1.65;margin-bottom:1.1rem;}
+.role-perms{list-style:none;margin-bottom:1.3rem;}
+.role-perms li{display:flex;align-items:flex-start;gap:8px;font-size:.78rem;color:var(--A);padding:.24rem 0;}
+.role-perms li i{font-size:.62rem;margin-top:3px;flex-shrink:0;}
+.role-card.client .role-perms li i{color:#22c55e;}
+.role-card.staff .role-perms li i{color:#d97706;}
+.role-arrow{display:inline-flex;align-items:center;gap:7px;font-weight:700;
+  font-size:.84rem;padding:.62rem 1.2rem;border-radius:10px;transition:all .18s;}
+.role-card.client .role-arrow{background:var(--F);color:#fff;}
+.role-card.staff .role-arrow{background:#92400e;color:#fff;}
+
+/* ── SPORT CARDS ────────────────────────────────── */
+.sport-pill{border-radius:18px;padding:1.4rem;border:1.5px solid var(--S);
+  background:#fff;transition:all .22s;text-decoration:none;display:block;position:relative;overflow:hidden;}
+.sport-pill:hover{border-color:var(--J);transform:translateY(-4px);
+  box-shadow:0 10px 28px rgba(0,0,0,.09);}
+.sp-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;font-size:1.3rem;margin-bottom:.85rem;}
+.sp-avail{position:absolute;top:1rem;right:1rem;font-size:.6rem;font-weight:800;
+  padding:.2rem .6rem;border-radius:8px;letter-spacing:.05em;}
+
+/* ── FEATURES GRID ──────────────────────────────── */
+.feat-card{background:#fff;border:1.5px solid var(--S);border-radius:18px;
+  padding:1.5rem;transition:all .2s;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+.feat-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:rgba(34,197,94,.25);}
+.feat-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;
+  justify-content:center;font-size:1.1rem;margin-bottom:1rem;}
+
+/* ── HOW IT WORKS ───────────────────────────────── */
+.step-row{display:flex;gap:1.1rem;align-items:flex-start;}
+.step-n{width:38px;height:38px;border-radius:11px;flex-shrink:0;background:var(--F);
+  color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;
+  font-size:.85rem;box-shadow:0 4px 12px rgba(20,83,45,.22);}
+.connector{width:2px;background:linear-gradient(180deg,rgba(34,197,94,.3),var(--S));
+  height:28px;margin-left:18px;}
+
+/* ── STATS ──────────────────────────────────────── */
+.scard{background:#fff;border:1.5px solid var(--S);border-radius:18px;
+  padding:1.5rem;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.04);transition:all .2s;}
+.scard:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.08);}
+.scard-n{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:900;line-height:1;}
+.scard-l{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--A);margin-top:.25rem;}
+
+/* ── TESTIMONIALS ───────────────────────────────── */
+.tcard{background:#fff;border:1.5px solid var(--S);border-radius:20px;padding:1.6rem;
+  box-shadow:0 3px 14px rgba(0,0,0,.05);transition:all .2s;}
+.tcard:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:rgba(34,197,94,.2);}
+.star{color:#f59e0b;font-size:.78rem;}
+.tquote{font-family:'Fraunces',serif;font-style:italic;font-size:1.04rem;
+  color:var(--K);line-height:1.7;margin-bottom:1rem;}
+.tavatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;color:#fff;font-weight:800;font-size:.85rem;flex-shrink:0;}
+
+/* ── FAQ ────────────────────────────────────────── */
+.faq-item{border-bottom:1.5px solid var(--S);overflow:hidden;}
+.faq-item:last-child{border-bottom:none;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 0;cursor:pointer;gap:1rem;user-select:none;}
+.faq-q:hover .faq-qt{color:var(--F);}
+.faq-qt{font-weight:700;font-size:.92rem;color:var(--K);transition:color .15s;flex:1;}
+.faq-icon{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--S);
+  display:flex;align-items:center;justify-content:center;color:var(--A);
+  font-size:.72rem;transition:all .25s;flex-shrink:0;}
+.faq-item.open .faq-icon{background:var(--F);border-color:var(--F);color:#fff;transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s ease;}
+.faq-a-inner{padding-bottom:1.1rem;font-size:.85rem;color:var(--A);line-height:1.75;}
+.faq-item.open .faq-a{max-height:300px;}
+
+/* ── CTA BANNER ─────────────────────────────────── */
+.cta-wrap{background:var(--F);border-radius:26px;padding:3.5rem 2.75rem;
+  position:relative;overflow:hidden;box-shadow:0 20px 56px rgba(20,83,45,.28);}
+.cta-wrap::before{content:'';position:absolute;width:320px;height:320px;border-radius:50%;
+  top:-100px;right:-80px;background:rgba(255,255,255,.05);}
+.cta-wrap::after{content:'';position:absolute;width:220px;height:220px;border-radius:50%;
+  bottom:-90px;left:38%;background:rgba(255,255,255,.04);}
+
+/* ── FOOTER ─────────────────────────────────────── */
+footer{background:#fff;border-top:1.5px solid var(--S);}
+.foot-link{font-size:.81rem;color:var(--A);text-decoration:none;display:flex;
+  align-items:center;gap:6px;padding:.22rem 0;transition:color .15s;}
+.foot-link:hover{color:var(--F);}
+
+/* ── MODAL SYSTEM ───────────────────────────────── */
+.modal-ov{position:fixed;inset:0;z-index:9999;background:rgba(20,83,45,.22);
+  backdrop-filter:blur(8px) saturate(1.2);display:flex;align-items:center;
+  justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .25s ease;}
+.modal-ov.open{opacity:1;pointer-events:all;}
+.modal-box{background:#fff;border-radius:24px;border:1.5px solid var(--S);
+  width:100%;max-width:480px;box-shadow:0 24px 64px rgba(0,0,0,.16);
+  transform:scale(.93) translateY(14px);transition:transform .3s cubic-bezier(.34,1.3,.64,1);}
+.modal-ov.open .modal-box{transform:scale(1) translateY(0);}
+.modal-head{padding:1.5rem 1.75rem 0;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
+.modal-close{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--S);
+  background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--A);font-size:.8rem;transition:all .15s;flex-shrink:0;}
+.modal-close:hover{border-color:rgba(153,27,27,.25);background:var(--RL);color:var(--R);}
+.modal-body{padding:1rem 1.75rem 1.75rem;}
+.modal-icon{width:56px;height:56px;border-radius:17px;display:flex;align-items:center;
+  justify-content:center;font-size:1.4rem;margin-bottom:1rem;}
+.modal-title{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:900;color:var(--F);margin-bottom:.4rem;}
+.modal-text{font-size:.86rem;color:var(--A);line-height:1.68;}
+.modal-actions{display:flex;gap:.6rem;margin-top:1.25rem;}
+.mbtn{flex:1;padding:.7rem;border-radius:11px;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:.84rem;
+  display:flex;align-items:center;justify-content:center;gap:7px;transition:all .18s;}
+.mbtn-p{background:var(--F);color:#fff;box-shadow:0 3px 12px rgba(20,83,45,.22);}
+.mbtn-p:hover{background:var(--E);transform:translateY(-1px);}
+.mbtn-o{background:var(--M);color:var(--A);border:1.5px solid var(--S);}
+.mbtn-o:hover{border-color:var(--J);color:var(--F);background:rgba(34,197,94,.06);}
+.mbtn-d{background:var(--RL);color:var(--R);border:1px solid rgba(153,27,27,.15);}
+.mbtn-d:hover{background:rgba(153,27,27,.12);}
+/* confetti */
+.confetti-row{display:flex;justify-content:center;gap:7px;margin-bottom:.85rem;}
+.c-dot{width:8px;height:8px;border-radius:50%;animation:cfall .9s ease both;opacity:0;}
+@keyframes cfall{0%{opacity:1;transform:translateY(-18px);}100%{opacity:0;transform:translateY(22px) rotate(180deg);}}
+
+/* ── ANIMATIONS ─────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.a1{animation:fadeUp .55s .05s both;} .a2{animation:fadeUp .55s .15s both;}
+.a3{animation:fadeUp .55s .25s both;} .a4{animation:fadeUp .55s .35s both;}
+.a5{animation:fadeUp .55s .45s both;}
+
+/* ── SCROLLBAR ──────────────────────────────────── */
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-thumb{background:rgba(34,197,94,.2);border-radius:10px;}
+</style>
+</head>
+<body>
+<div class="page-bg"></div>
+
+<!-- ══ NAV ══════════════════════════════════════════════════════ -->
+<nav>
+  <div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between" style="position:relative">
+    <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+      <div class="logo-box"><i class="fa-solid fa-flag-checkered"></i></div>
+      <div>
+        <div class="f" style="font-weight:700;font-size:1rem;color:var(--F);line-height:1.15">Maragusan Court Reserve</div>
+        <div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;color:var(--A);text-transform:uppercase">Davao de Oro · Philippines</div>
+      </div>
+    </a>
+    <div class="flex items-center gap-1 desk-nav">
+      <a href="index.html" class="nl cur"><i class="fa-solid fa-house fa-xs"></i> Home</a>
+      <a href="reserve.html" class="nl"><i class="fa-solid fa-calendar-plus fa-xs"></i> Reserve</a>
+      <a href="#sports" class="nl"><i class="fa-solid fa-trophy fa-xs"></i> Courts</a>
+      <a href="#how" class="nl"><i class="fa-solid fa-circle-info fa-xs"></i> How It Works</a>
+      <a href="#faq" class="nl"><i class="fa-solid fa-circle-question fa-xs"></i> FAQ</a>
+      <a href="auth.html" class="nl" style="margin-left:4px"><i class="fa-solid fa-shield-halved fa-xs"></i> Staff</a>
+      <a href="reserve.html" class="nl cta ml-2"><i class="fa-solid fa-bolt fa-xs"></i> Book Now</a>
+    </div>
+    <button class="mob-toggle" onclick="document.getElementById('mmenu').classList.toggle('open')"><i class="fa-solid fa-bars fa-sm"></i></button>
+    <div class="mob-menu" id="mmenu">
+      <a href="index.html" class="nl"><i class="fa-solid fa-house fa-xs"></i> Home</a>
+      <a href="reserve.html" class="nl"><i class="fa-solid fa-calendar-plus fa-xs"></i> Reserve a Court</a>
+      <a href="#sports" class="nl" onclick="document.getElementById('mmenu').classList.remove('open')"><i class="fa-solid fa-trophy fa-xs"></i> Courts</a>
+      <a href="#how" class="nl" onclick="document.getElementById('mmenu').classList.remove('open')"><i class="fa-solid fa-circle-info fa-xs"></i> How It Works</a>
+      <a href="#faq" class="nl" onclick="document.getElementById('mmenu').classList.remove('open')"><i class="fa-solid fa-circle-question fa-xs"></i> FAQ</a>
+      <a href="auth.html" class="nl"><i class="fa-solid fa-shield-halved fa-xs"></i> Caretaker Portal</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+      <!-- Left -->
+      <div>
+        <div class="badge-live a1"><div class="dot-live"></div> Courts Open · Maragusan, Davao de Oro</div>
+        <h1 class="hero-h f a2">Book Your Court.<br><em>Play Your Game.</em></h1>
+        <p class="hero-sub a3">Reserve Zumba, Tennis, Volleyball, or Pickleball courts in seconds — free, instant, and conflict-free. No account needed.</p>
+        <div class="flex flex-wrap gap-3 a4">
+          <a href="reserve.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--F);color:#fff;padding:.82rem 1.8rem;border-radius:13px;font-weight:800;font-size:.88rem;text-decoration:none;box-shadow:0 5px 20px rgba(20,83,45,.26);transition:all .22s"
+            onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 30px rgba(20,83,45,.32)'"
+            onmouseout="this.style.transform='none';this.style.boxShadow='0 5px 20px rgba(20,83,45,.26)'">
+            <i class="fa-solid fa-calendar-plus"></i> Reserve a Court
+          </a>
+          <a href="#roles" style="display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--S);color:var(--A);padding:.8rem 1.6rem;border-radius:13px;font-weight:600;font-size:.88rem;text-decoration:none;background:#fff;transition:all .2s"
+            onmouseover="this.style.borderColor='var(--J)';this.style.color='var(--F)'"
+            onmouseout="this.style.borderColor='var(--S)';this.style.color='var(--A)'">
+            <i class="fa-solid fa-users"></i> Who Can Reserve?
+          </a>
+        </div>
+        <!-- Trust badges -->
+        <div class="flex flex-wrap gap-3 a5" style="margin-top:1.75rem">
+          <div style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--A)"><i class="fa-solid fa-circle-check" style="color:var(--J)"></i> Free to use</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--A)"><i class="fa-solid fa-circle-check" style="color:var(--J)"></i> No account needed</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--A)"><i class="fa-solid fa-circle-check" style="color:var(--J)"></i> Instant confirmation</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--A)"><i class="fa-solid fa-circle-check" style="color:var(--J)"></i> Conflict-free system</div>
+        </div>
+      </div>
+
+      <!-- Right — Live Availability Widget -->
+      <div class="a3">
+        <div class="avail-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+            <div class="f" style="font-weight:700;color:var(--F);font-size:1rem"><i class="fa-solid fa-chart-simple" style="color:var(--J);font-size:.85rem;margin-right:6px"></i>Today's Availability</div>
+            <span style="font-size:.62rem;font-weight:800;background:#dcfce7;color:#15803d;padding:.2rem .65rem;border-radius:10px;letter-spacing:.05em">● LIVE</span>
+          </div>
+          <div class="space-y-2" id="avail-list"></div>
+          <div style="margin-top:1.2rem;padding-top:1rem;border-top:1.5px solid var(--S)">
+            <div style="font-size:.65rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--A);margin-bottom:.6rem">Quick Reserve</div>
+            <div class="grid grid-cols-2 gap-2" id="quick-btns"></div>
+          </div>
+          <div style="margin-top:.85rem;text-align:center">
+            <a href="reserve.html" style="display:flex;align-items:center;justify-content:center;gap:7px;background:var(--F);color:#fff;padding:.72rem;border-radius:11px;text-decoration:none;font-weight:700;font-size:.84rem;transition:all .18s"
+              onmouseover="this.style.background='var(--E)'" onmouseout="this.style.background='var(--F)'">
+              <i class="fa-solid fa-calendar-plus"></i> View All Available Slots
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHO CAN RESERVE ══════════════════════════════════════════ -->
+<section id="roles" style="position:relative;z-index:10;padding:5rem 0;background:rgba(255,255,255,.65)">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-12">
+      <div class="sec-eye"><i class="fa-solid fa-users"></i> Who Can Reserve?</div>
+      <h2 class="sec-h">Two Ways to Book a Court</h2>
+      <p class="sec-p" style="max-width:530px;margin:0 auto">Whether you're a player booking your own slot or a facility caretaker managing the courts — both have a dedicated portal built for their needs.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+      <!-- Client -->
+      <a href="reserve.html" class="role-card client">
+        <div class="role-tag"><i class="fa-solid fa-person-running fa-xs"></i> Player / Client</div>
+        <div class="role-icon"><i class="fa-solid fa-person-running"></i></div>
+        <h3>Book Your Own Court</h3>
+        <p>Players and community members can browse open slots and instantly reserve a court — anytime, from any device, no account required.</p>
+        <ul class="role-perms">
+          <li><i class="fa-solid fa-check-circle"></i> Browse all available time slots</li>
+          <li><i class="fa-solid fa-check-circle"></i> Reserve any open court instantly</li>
+          <li><i class="fa-solid fa-check-circle"></i> View your bookings in My Bookings</li>
+          <li><i class="fa-solid fa-check-circle"></i> No login or account needed</li>
+          <li><i class="fa-solid fa-check-circle"></i> Automatic conflict prevention</li>
+        </ul>
+        <div class="role-arrow"><i class="fa-solid fa-calendar-plus"></i> Reserve Now <i class="fa-solid fa-arrow-right fa-xs"></i></div>
+      </a>
+      <!-- Staff -->
+      <a href="auth.html" class="role-card staff">
+        <div class="role-tag"><i class="fa-solid fa-shield-halved fa-xs"></i> Caretaker / Staff</div>
+        <div class="role-icon"><i class="fa-solid fa-user-shield"></i></div>
+        <h3>Manage the Facility</h3>
+        <p>Caretakers log into a private dashboard to oversee all reservations, add walk-in bookings, monitor court usage, and manage staff accounts.</p>
+        <ul class="role-perms">
+          <li><i class="fa-solid fa-check-circle"></i> View & manage all reservations</li>
+          <li><i class="fa-solid fa-check-circle"></i> Add walk-in or phone bookings</li>
+          <li><i class="fa-solid fa-check-circle"></i> Cancel any booking on behalf of clients</li>
+          <li><i class="fa-solid fa-check-circle"></i> Monitor daily schedule & court status</li>
+          <li><i class="fa-solid fa-check-circle"></i> Manage staff accounts (admin role)</li>
+        </ul>
+        <div class="role-arrow" style="background:#92400e"><i class="fa-solid fa-shield-halved"></i> Caretaker Login <i class="fa-solid fa-arrow-right fa-xs"></i></div>
+      </a>
+    </div>
+    <!-- Conflict note -->
+    <div style="max-width:560px;margin:2rem auto 0;text-align:center;background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.22);border-radius:14px;padding:1rem 1.5rem">
+      <i class="fa-solid fa-shield-check" style="color:#16a34a;margin-right:7px"></i>
+      <span style="font-size:.82rem;color:var(--A)"><strong style="color:var(--F)">Conflict-free guarantee:</strong> No two players can hold the same court at overlapping times — the system checks automatically regardless of who books.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SPORTS ═════════════════════════════════════════════════════ -->
+<section id="sports" style="position:relative;z-index:10;padding:5rem 0">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-11">
+      <div class="sec-eye"><i class="fa-solid fa-trophy"></i> Available Courts</div>
+      <h2 class="sec-h">Choose Your Sport</h2>
+      <p class="sec-p" style="max-width:500px;margin:0 auto">Four dedicated courts, each optimized for its sport. Reserve any of them with just a few taps.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="sport-cards"></div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ═══════════════════════════════════════════════════ -->
+<section style="position:relative;z-index:10;padding:5rem 0;background:rgba(255,255,255,.7)">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-11">
+      <div class="sec-eye"><i class="fa-solid fa-star"></i> Why Maragusan Court Reserve?</div>
+      <h2 class="sec-h">Built for the Community</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#dcfce7;color:#16a34a"><i class="fa-solid fa-bolt"></i></div>
+        <div class="f" style="font-weight:700;font-size:1.1rem;color:var(--F);margin-bottom:.35rem">Instant Reservation</div>
+        <p style="font-size:.82rem;color:var(--A);line-height:1.68">No waiting, no phone calls. Select your sport, pick a date and time, and confirm — it's reserved in under 60 seconds.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#fef3c7;color:#d97706"><i class="fa-solid fa-shield-check"></i></div>
+        <div class="f" style="font-weight:700;font-size:1.1rem;color:var(--F);margin-bottom:.35rem">Conflict-Free System</div>
+        <p style="font-size:.82rem;color:var(--A);line-height:1.68">The system automatically prevents double bookings. If a slot is taken, you'll see it clearly before you even try to book.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#e0f2fe;color:#0369a1"><i class="fa-solid fa-users"></i></div>
+        <div class="f" style="font-weight:700;font-size:1.1rem;color:var(--F);margin-bottom:.35rem">Open to Everyone</div>
+        <p style="font-size:.82rem;color:var(--A);line-height:1.68">No account or sign-up required for clients. Just enter your name and phone number, and you're set to play.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#f3e8ff;color:#7c3aed"><i class="fa-solid fa-gauge-high"></i></div>
+        <div class="f" style="font-weight:700;font-size:1.1rem;color:var(--F);margin-bottom:.35rem">Staff Dashboard</div>
+        <p style="font-size:.82rem;color:var(--A);line-height:1.68">Caretakers get a full management dashboard — today's schedule, court status, booking history, and account controls.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#fce7f3;color:#be185d"><i class="fa-solid fa-mobile-screen-button"></i></div>
+        <div class="f" style="font-weight:700;font-size:1.1rem;color:var(--F);margin-bottom:.35rem">Mobile Friendly</div>
+        <p style="font-size:.82rem;color:var(--A);line-height:1.68">Fully responsive design — works perfectly on your phone, tablet, or desktop. Book a court from anywhere in Maragusan.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#dcfce7;color:#16a34a"><i class="fa-solid fa-peso-sign"></i></div>
+        <div class="f" style="font-weight:700;font-size:1.1rem;color:var(--F);margin-bottom:.35rem">Completely Free</div>
+        <p style="font-size:.82rem;color:var(--A);line-height:1.68">The reservation system is 100% free to use. No hidden fees, no subscriptions — just show up and play.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ════════════════════════════════════════════════ -->
+<section id="how" style="position:relative;z-index:10;padding:5rem 0">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
+      <div>
+        <div class="sec-eye"><i class="fa-solid fa-circle-info"></i> How It Works</div>
+        <h2 class="sec-h">Reserve in 3 Simple Steps</h2>
+        <div style="margin-top:1.75rem;display:flex;flex-direction:column;gap:0">
+          <div class="step-row">
+            <div class="step-n">1</div>
+            <div style="padding-top:.4rem">
+              <div style="font-weight:800;color:var(--F);margin-bottom:.3rem">Choose Your Sport</div>
+              <p style="font-size:.83rem;color:var(--A);line-height:1.68">Pick from Zumba, Tennis, Volleyball, or Pickleball. Each sport has its own dedicated court — no sharing.</p>
+            </div>
+          </div>
+          <div class="connector"></div>
+          <div class="step-row">
+            <div class="step-n">2</div>
+            <div style="padding-top:.4rem">
+              <div style="font-weight:800;color:var(--F);margin-bottom:.3rem">Select Date & Time</div>
+              <p style="font-size:.83rem;color:var(--A);line-height:1.68">Browse the calendar and pick your date. Set your start and end time. Booked dates are clearly marked — locked dates can only be freed by the caretaker.</p>
+            </div>
+          </div>
+          <div class="connector"></div>
+          <div class="step-row">
+            <div class="step-n">3</div>
+            <div style="padding-top:.4rem">
+              <div style="font-weight:800;color:var(--F);margin-bottom:.3rem">Confirm & Show Up</div>
+              <p style="font-size:.83rem;color:var(--A);line-height:1.68">Enter your name, phone number, and number of participants. Confirm — and your court is reserved. Just show up and play!</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;display:flex;gap:.75rem;flex-wrap:wrap">
+          <a href="reserve.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--F);color:#fff;padding:.75rem 1.75rem;border-radius:11px;font-weight:700;font-size:.86rem;text-decoration:none;box-shadow:0 4px 16px rgba(20,83,45,.22);transition:all .2s"
+            onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <i class="fa-solid fa-calendar-plus"></i> Book Now — It's Free
+          </a>
+          <a href="#faq" style="display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--S);color:var(--A);padding:.73rem 1.4rem;border-radius:11px;font-weight:600;font-size:.86rem;text-decoration:none;background:#fff;transition:all .2s"
+            onmouseover="this.style.borderColor='var(--J)';this.style.color='var(--F)'"
+            onmouseout="this.style.borderColor='var(--S)';this.style.color='var(--A)'">
+            <i class="fa-solid fa-circle-question"></i> Read FAQs
+          </a>
+        </div>
+      </div>
+      <!-- Stats -->
+      <div>
+        <div class="grid grid-cols-2 gap-4 mb-5">
+          <div class="scard">
+            <div class="scard-n" style="color:var(--F)" id="cnt-total">0</div>
+            <div class="scard-l">Total Bookings</div>
+          </div>
+          <div class="scard" style="background:var(--F);border-color:var(--F)">
+            <div class="scard-n" style="color:#fff">4</div>
+            <div class="scard-l" style="color:rgba(255,255,255,.65)">Courts Available</div>
+          </div>
+          <div class="scard" style="background:#dcfce7;border-color:#86efac">
+            <div class="scard-n" style="color:#15803d">Free</div>
+            <div class="scard-l" style="color:#16a34a">Reservation Fee</div>
+          </div>
+          <div class="scard">
+            <div class="scard-n" style="color:var(--G)" id="cnt-today">0</div>
+            <div class="scard-l">Booked Today</div>
+          </div>
+        </div>
+        <!-- Opening hours card -->
+        <div style="background:#fff;border:1.5px solid var(--S);border-radius:18px;padding:1.4rem;box-shadow:0 2px 10px rgba(0,0,0,.04)">
+          <div class="f" style="font-weight:700;font-size:1rem;color:var(--F);margin-bottom:.85rem;display:flex;align-items:center;gap:8px"><i class="fa-solid fa-clock" style="color:var(--J);font-size:.85rem"></i> Opening Hours</div>
+          <div style="display:flex;flex-direction:column;gap:.55rem">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.83rem">
+              <span style="color:var(--A);display:flex;align-items:center;gap:7px"><i class="fa-solid fa-sun" style="color:#f59e0b;font-size:.75rem"></i> Monday – Friday</span>
+              <span style="font-weight:700;color:var(--K)">5:00 AM – 8:00 PM</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.83rem">
+              <span style="color:var(--A);display:flex;align-items:center;gap:7px"><i class="fa-solid fa-star" style="color:#f59e0b;font-size:.75rem"></i> Saturday & Sunday</span>
+              <span style="font-weight:700;color:var(--K)">5:00 AM – 9:00 PM</span>
+            </div>
+            <div style="height:1px;background:var(--S);margin:.2rem 0"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.83rem">
+              <span style="color:var(--A);display:flex;align-items:center;gap:7px"><i class="fa-solid fa-location-dot" style="color:var(--J);font-size:.75rem"></i> Address</span>
+              <span style="font-weight:600;color:var(--K);text-align:right;max-width:200px;font-size:.8rem">Maragusan, Davao de Oro</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.83rem">
+              <span style="color:var(--A);display:flex;align-items:center;gap:7px"><i class="fa-solid fa-phone" style="color:var(--J);font-size:.75rem"></i> Contact</span>
+              <span style="font-weight:700;color:var(--F)">+63 123 456 7890</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ════════════════════════════════════════════════ -->
+<section style="position:relative;z-index:10;padding:5rem 0;background:rgba(255,255,255,.65)">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-11">
+      <div class="sec-eye"><i class="fa-solid fa-star"></i> Community Reviews</div>
+      <h2 class="sec-h">What Players Say</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="tcard">
+        <div class="flex gap-1 mb-3"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+        <p class="tquote">"Super dali mag-reserve! No more conflicts sa court. Lagi na kaming maayos ang oras ng aming Zumba sessions."</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="tavatar" style="background:linear-gradient(135deg,#22c55e,#15803d)">MS</div>
+          <div><div style="font-weight:700;font-size:.85rem;color:var(--F)">Maria Santos</div><div style="font-size:.72rem;color:var(--A)">Zumba Instructor · Maragusan</div></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="flex gap-1 mb-3"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i></div>
+        <p class="tquote">"As a tennis coach, scheduling used to be a nightmare. This system changed everything for our club. Highly recommended!"</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="tavatar" style="background:linear-gradient(135deg,#d97706,#92400e)">RC</div>
+          <div><div style="font-weight:700;font-size:.85rem;color:var(--F)">Ramon Cruz</div><div style="font-size:.72rem;color:var(--A)">Tennis Coach · Davao de Oro</div></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="flex gap-1 mb-3"><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-regular fa-star star"></i></div>
+        <p class="tquote">"Ang ganda ng system! Dati daming away sa volleyball court. Ngayon, lahat maayos at may respeto. Salamat!"</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="tavatar" style="background:linear-gradient(135deg,#0369a1,#075985)">JR</div>
+          <div><div style="font-weight:700;font-size:.85rem;color:var(--F)">Jun Reyes</div><div style="font-size:.72rem;color:var(--A)">Volleyball Captain · Maragusan</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ════════════════════════════════════════════════════════ -->
+<section id="faq" style="position:relative;z-index:10;padding:5rem 0">
+  <div class="max-w-3xl mx-auto px-5">
+    <div class="text-center mb-11">
+      <div class="sec-eye"><i class="fa-solid fa-circle-question"></i> FAQ</div>
+      <h2 class="sec-h">Frequently Asked Questions</h2>
+    </div>
+    <div style="background:#fff;border:1.5px solid var(--S);border-radius:20px;padding:0 1.5rem;box-shadow:0 3px 14px rgba(0,0,0,.05)" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ════════════════════════════════════════════════ -->
+<section style="position:relative;z-index:10;padding:4rem 0 5rem">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="cta-wrap">
+      <div style="position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem">
+        <div>
+          <div class="f" style="font-size:clamp(1.8rem,4vw,2.7rem);font-weight:900;color:#fff;line-height:1.14;margin-bottom:.7rem">Ready to Hit the Court?</div>
+          <p style="color:rgba(255,255,255,.75);font-size:.92rem;max-width:440px;line-height:1.72">Reserve your slot in seconds. No account needed. Just pick your sport, set your time, and play. It's completely free.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.75rem">
+          <a href="reserve.html" style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--F);padding:.85rem 1.75rem;border-radius:12px;font-weight:800;font-size:.88rem;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.15);transition:all .2s"
+            onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <i class="fa-solid fa-calendar-plus"></i> Book Now — Free
+          </a>
+          <a href="auth.html" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.13);color:#fff;border:1.5px solid rgba(255,255,255,.28);padding:.83rem 1.5rem;border-radius:12px;font-weight:600;font-size:.88rem;text-decoration:none;transition:all .2s"
+            onmouseover="this.style.background='rgba(255,255,255,.22)'" onmouseout="this.style.background='rgba(255,255,255,.13)'">
+            <i class="fa-solid fa-shield-halved"></i> Caretaker Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════ -->
+<footer style="position:relative;z-index:10;padding:3rem 0 2rem">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:.85rem">
+          <div class="logo-box" style="width:32px;height:32px;font-size:.78rem"><i class="fa-solid fa-flag-checkered"></i></div>
+          <span class="f" style="font-weight:700;font-size:1.05rem;color:var(--F)">Maragusan Court Reserve</span>
+        </div>
+        <p style="font-size:.81rem;color:var(--A);line-height:1.72;max-width:300px;margin-bottom:1rem">Your community sports facility in Maragusan, Davao de Oro. Open to all residents — free of charge.</p>
+        <div style="display:flex;gap:.75rem">
+          <a href="#" onclick="showInfoModal('facebook')" style="width:34px;height:34px;border-radius:9px;border:1.5px solid var(--S);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--A);font-size:.85rem;text-decoration:none;transition:all .15s"
+            onmouseover="this.style.borderColor='var(--J)';this.style.color='var(--F)'"
+            onmouseout="this.style.borderColor='var(--S)';this.style.color='var(--A)'">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#" onclick="showInfoModal('messenger')" style="width:34px;height:34px;border-radius:9px;border:1.5px solid var(--S);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--A);font-size:.85rem;text-decoration:none;transition:all .15s"
+            onmouseover="this.style.borderColor='var(--J)';this.style.color='var(--F)'"
+            onmouseout="this.style.borderColor='var(--S)';this.style.color='var(--A)'">
+            <i class="fa-brands fa-facebook-messenger"></i>
+          </a>
+          <a href="tel:+631234567890" style="width:34px;height:34px;border-radius:9px;border:1.5px solid var(--S);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--A);font-size:.85rem;text-decoration:none;transition:all .15s"
+            onmouseover="this.style.borderColor='var(--J)';this.style.color='var(--F)'"
+            onmouseout="this.style.borderColor='var(--S)';this.style.color='var(--A)'">
+            <i class="fa-solid fa-phone"></i>
+          </a>
+        </div>
+      </div>
+      <!-- Links -->
+      <div>
+        <div style="font-size:.63rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--A);margin-bottom:.75rem">Quick Links</div>
+        <div style="display:flex;flex-direction:column;gap:.45rem">
+          <a href="index.html" class="foot-link"><i class="fa-solid fa-house fa-xs" style="color:var(--J)"></i> Home</a>
+          <a href="reserve.html" class="foot-link"><i class="fa-solid fa-calendar-plus fa-xs" style="color:var(--J)"></i> Reserve a Court</a>
+          <a href="#sports" class="foot-link"><i class="fa-solid fa-trophy fa-xs" style="color:var(--J)"></i> Available Courts</a>
+          <a href="#how" class="foot-link"><i class="fa-solid fa-circle-info fa-xs" style="color:var(--J)"></i> How It Works</a>
+          <a href="#faq" class="foot-link"><i class="fa-solid fa-circle-question fa-xs" style="color:var(--J)"></i> FAQ</a>
+          <a href="auth.html" class="foot-link"><i class="fa-solid fa-shield-halved fa-xs" style="color:var(--J)"></i> Caretaker Portal</a>
+        </div>
+      </div>
+      <!-- Contact -->
+      <div>
+        <div style="font-size:.63rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--A);margin-bottom:.75rem">Contact Us</div>
+        <div style="display:flex;flex-direction:column;gap:.55rem">
+          <div style="display:flex;align-items:flex-start;gap:8px;font-size:.81rem;color:var(--A)">
+            <i class="fa-solid fa-phone" style="color:var(--J);width:13px;margin-top:2px;flex-shrink:0"></i>
+            <div><a href="tel:+631234567890" style="color:var(--F);font-weight:700;text-decoration:none">+63 123 456 7890</a></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:8px;font-size:.81rem;color:var(--A)">
+            <i class="fa-solid fa-envelope" style="color:var(--J);width:13px;margin-top:2px;flex-shrink:0"></i>
+            <div>info@maragusancourt.ph</div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:8px;font-size:.81rem;color:var(--A)">
+            <i class="fa-solid fa-location-dot" style="color:var(--J);width:13px;margin-top:2px;flex-shrink:0"></i>
+            <div>Maragusan, Davao de Oro<br>Philippines</div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:8px;font-size:.81rem;color:var(--A)">
+            <i class="fa-solid fa-clock" style="color:var(--J);width:13px;margin-top:2px;flex-shrink:0"></i>
+            <div>Mon–Fri: 5AM–8PM<br>Sat–Sun: 5AM–9PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1.5px solid var(--S);padding-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem">
+      <div style="font-size:.75rem;color:var(--A)">© 2026 Maragusan Court Reserve · Davao de Oro, Philippines</div>
+      <div style="display:flex;gap:1rem">
+        <a href="#" onclick="showInfoModal('privacy')" style="font-size:.75rem;color:var(--A);text-decoration:none;transition:color .15s" onmouseover="this.style.color='var(--F)'" onmouseout="this.style.color='var(--A)'">Privacy Policy</a>
+        <a href="#" onclick="showInfoModal('terms')" style="font-size:.75rem;color:var(--A);text-decoration:none;transition:color .15s" onmouseover="this.style.color='var(--F)'" onmouseout="this.style.color='var(--A)'">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ MODAL ══════════════════════════════════════════════════════ -->
+<div class="modal-ov" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modal-box">
+    <div class="modal-head" id="modal-head"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────
+const SP={
+  zumba:     {label:'Zumba',     fa:'fa-solid fa-music',                   color:'#16a34a',bg:'#dcfce7',court:'Covered Court A',desc:'Dance fitness in our covered court with a full sound system. Great for groups!'},
+  tennis:    {label:'Tennis',    fa:'fa-solid fa-baseball-bat-ball',        color:'#d97706',bg:'#fef3c7',court:'Hard Court B',desc:'Full-size hard court with net, line markings, and evening lighting.'},
+  volleyball:{label:'Volleyball',fa:'fa-solid fa-volleyball',               color:'#b45309',bg:'#fffbeb',court:'Open Court C',desc:'Open-air court with regulation net and boundary lines. Ideal for team games.'},
+  pickleball:{label:'Pickleball',fa:'fa-solid fa-table-tennis-paddle-ball', color:'#0369a1',bg:'#e0f2fe',court:'Multi-Use D',desc:'Multi-use court configurable for singles or doubles pickleball matches.'},
+};
+
+const res=JSON.parse(localStorage.getItem('mara_reservations')||'[]');
+const now=new Date(); now.setHours(0,0,0,0);
+const todayStr=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const todayRes=res.filter(r=>r.date===todayStr);
+
+// ── AVAIL LIST ─────────────────────────────────────────────────
+const al=document.getElementById('avail-list');
+Object.entries(SP).forEach(([k,s])=>{
+  const cnt=todayRes.filter(r=>r.sport===k).length;
+  const busy=cnt>0;
+  al.innerHTML+=`
+    <a href="reserve.html?sport=${k}" class="avail-row" style="background:${s.bg};border:1px solid ${s.color}22;text-decoration:none">
+      <div class="avail-ico" style="background:rgba(255,255,255,.75);color:${s.color}"><i class="${s.fa}"></i></div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:.81rem;color:var(--K)">${s.label}</div>
+        <div style="font-size:.67rem;color:var(--A)">${s.court}</div>
+      </div>
+      <span style="font-size:.64rem;font-weight:800;padding:.2rem .6rem;border-radius:8px;white-space:nowrap;
+        background:${busy?'rgba(153,27,27,.08)':'rgba(255,255,255,.8)'};
+        color:${busy?'#991b1b':s.color};
+        border:1px solid ${busy?'rgba(153,27,27,.15)':s.color+'30'}">
+        ${busy?cnt+' booked':'Available'}
+      </span>
+    </a>`;
+});
+
+// ── QUICK BTNS ─────────────────────────────────────────────────
+const qb=document.getElementById('quick-btns');
+Object.entries(SP).forEach(([k,s])=>{
+  qb.innerHTML+=`
+    <a href="reserve.html?sport=${k}" style="display:flex;align-items:center;gap:6px;background:${s.bg};
+      border:1.5px solid ${s.color}25;border-radius:10px;padding:.55rem .75rem;text-decoration:none;
+      font-size:.74rem;font-weight:700;color:${s.color};transition:all .18s"
+      onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+      <i class="${s.fa}" style="font-size:.82rem"></i> ${s.label}
+    </a>`;
+});
+
+// ── SPORT CARDS ────────────────────────────────────────────────
+const sc=document.getElementById('sport-cards');
+Object.entries(SP).forEach(([k,s])=>{
+  const cnt=todayRes.filter(r=>r.sport===k).length;
+  const busy=cnt>0;
+  sc.innerHTML+=`
+    <a href="reserve.html?sport=${k}" class="sport-pill">
+      <div style="position:absolute;top:1rem;right:1rem">
+        <span style="font-size:.6rem;font-weight:800;padding:.2rem .6rem;border-radius:8px;
+          background:${busy?'rgba(153,27,27,.08)':'#dcfce7'};
+          color:${busy?'#991b1b':'#15803d'};border:1px solid ${busy?'rgba(153,27,27,.15)':'#86efac'}">
+          ${busy?cnt+' booked today':'Available'}
+        </span>
+      </div>
+      <div class="sp-icon" style="background:${s.bg};color:${s.color}"><i class="${s.fa}"></i></div>
+      <div class="f" style="font-weight:700;font-size:1.18rem;color:var(--F);margin-bottom:.3rem">${s.label}</div>
+      <div style="font-size:.78rem;color:var(--A);line-height:1.6;margin-bottom:.75rem">${s.desc}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:.63rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;
+          background:${s.bg};color:${s.color};padding:.22rem .65rem;border-radius:10px">${s.court}</span>
+        <i class="fa-solid fa-arrow-right" style="color:${s.color};font-size:.8rem"></i>
+      </div>
+    </a>`;
+});
+
+// ── STATS ──────────────────────────────────────────────────────
+document.getElementById('cnt-total').textContent=res.length;
+document.getElementById('cnt-today').textContent=todayRes.length;
+
+// ── FAQ ────────────────────────────────────────────────────────
+const FAQS=[
+  {q:'Is it really free to reserve a court?',a:'Yes! Reserving a court through Maragusan Court Reserve is completely free. There are no booking fees, no subscriptions, and no hidden charges. The system is provided as a community service.'},
+  {q:'Do I need to create an account?',a:'No account is needed for clients. Simply go to the reservation page, choose your sport, pick a date and time, enter your name and phone number, and confirm. It takes less than a minute.'},
+  {q:'What happens if my preferred date is already booked?',a:'Booked dates are shown in red with a lock icon on the calendar. If a date is locked for your sport, you\'ll need to choose a different date or contact the caretaker at +63 123 456 7890 to request a cancellation of an existing booking.'},
+  {q:'Can I cancel my own reservation?',a:'Currently, only the facility caretaker can cancel reservations. This prevents accidental or unauthorized cancellations. To cancel, call or message the caretaker at +63 123 456 7890 during opening hours (5 AM – 8 PM).'},
+  {q:'How far in advance can I reserve a court?',a:'You can reserve a court any future date — there\'s no maximum advance booking period. However, you cannot reserve dates in the past. We recommend booking at least a day in advance to ensure availability.'},
+  {q:'What if two people try to book the same slot?',a:'The system prevents this automatically. Once a time slot is reserved, it is immediately locked for that sport on that date. Anyone else attempting to book the same slot will see it as unavailable.'},
+  {q:'Are there time limits for how long I can reserve?',a:'You set your own start and end time when booking. There are no fixed durations — you can book 1 hour, 2 hours, or more, as long as the time slot doesn\'t conflict with other reservations.'},
+  {q:'Who are caretakers and what can they do?',a:'Caretakers are authorized facility staff who manage the courts. They have access to a private dashboard where they can view all reservations, add walk-in bookings, cancel reservations, and monitor court usage throughout the day.'},
+  {q:'How do I become a caretaker?',a:'Caretaker accounts must be registered through the Caretaker Portal. Standard caretaker and staff roles can self-register, while Administrator roles require a special registration key provided by the facility manager.'},
+  {q:'What sports are available?',a:'We currently offer four sports: Zumba (Covered Court A), Tennis (Hard Court B), Volleyball (Open Court C), and Pickleball (Multi-Use D). Each sport has its own dedicated court to prevent conflicts between different activities.'},
+];
+
+const fl=document.getElementById('faq-list');
+FAQS.forEach((f,i)=>{
+  const item=document.createElement('div');
+  item.className='faq-item';
+  item.innerHTML=`
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <span class="faq-qt">${f.q}</span>
+      <div class="faq-icon"><i class="fa-solid fa-chevron-down fa-xs"></i></div>
+    </div>
+    <div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>`;
+  fl.appendChild(item);
+});
+function toggleFaq(el){
+  const item=el.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(x=>x.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+// ── MODAL SYSTEM ───────────────────────────────────────────────
+function openModal(headHTML, bodyHTML){
+  document.getElementById('modal-head').innerHTML=headHTML;
+  document.getElementById('modal-body').innerHTML=bodyHTML;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+function showInfoModal(type){
+  const content={
+    facebook:{
+      title:'Find Us on Facebook',
+      icon:'fa-brands fa-facebook-f',
+      iconBg:'#1877f2',
+      body:`<p style="font-size:.85rem;color:var(--A);line-height:1.7;margin-bottom:1.1rem">Follow our Facebook page for announcements, schedule updates, and community news.</p>
+        <div style="background:var(--M);border-radius:12px;padding:1rem;display:flex;align-items:center;gap:12px">
+          <div style="width:42px;height:42px;border-radius:50%;background:#1877f2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;flex-shrink:0"><i class="fa-brands fa-facebook-f"></i></div>
+          <div><div style="font-weight:700;color:var(--K)">Maragusan Court Reserve</div><div style="font-size:.75rem;color:var(--A)">@maragusancourt</div></div>
+        </div>`,
+      btn:'Visit Facebook Page', btnClass:'mbtn-p',btnStyle:'background:#1877f2',
+    },
+    messenger:{
+      title:'Message Us on Messenger',
+      icon:'fa-brands fa-facebook-messenger',iconBg:'#0084ff',
+      body:`<p style="font-size:.85rem;color:var(--A);line-height:1.7">Send us a message on Messenger for quick questions, booking inquiries, or cancellation requests.</p>`,
+      btn:'Open Messenger',btnClass:'mbtn-p',btnStyle:'background:#0084ff',
+    },
+    privacy:{
+      title:'Privacy Policy',icon:'fa-solid fa-shield-check',iconBg:'var(--F)',
+      body:`<div style="font-size:.83rem;color:var(--A);line-height:1.75">
+        <p style="margin-bottom:.75rem"><strong style="color:var(--K)">Data We Collect:</strong> When you make a reservation, we collect your name, phone number, sport preference, and booking time. No passwords or sensitive personal data are collected from clients.</p>
+        <p style="margin-bottom:.75rem"><strong style="color:var(--K)">How We Use It:</strong> Your information is used solely to confirm your court reservation and allow the caretaker to manage the schedule. It is never sold or shared with third parties.</p>
+        <p style="margin-bottom:.75rem"><strong style="color:var(--K)">Storage:</strong> All reservation data is stored locally on your device (localStorage). The caretaker dashboard accesses the same local storage on facility devices.</p>
+        <p><strong style="color:var(--K)">Contact:</strong> For privacy concerns, contact us at info@maragusancourt.ph or call +63 123 456 7890.</p>
+      </div>`,
+      btn:'Got It',btnClass:'mbtn-p',btnStyle:'',
+    },
+    terms:{
+      title:'Terms of Use',icon:'fa-solid fa-file-lines',iconBg:'var(--G)',
+      body:`<div style="font-size:.83rem;color:var(--A);line-height:1.75">
+        <p style="margin-bottom:.75rem"><strong style="color:var(--K)">Reservations:</strong> By booking a court, you agree to arrive on time and use the facility respectfully. Repeated no-shows may result in restrictions.</p>
+        <p style="margin-bottom:.75rem"><strong style="color:var(--K)">Cancellations:</strong> Only the facility caretaker can cancel bookings. To cancel, contact us at least 1 hour before your reserved time.</p>
+        <p style="margin-bottom:.75rem"><strong style="color:var(--K)">Fair Use:</strong> Courts are for community use. Reservations are limited to reasonable durations to allow fair access for all residents.</p>
+        <p><strong style="color:var(--K)">Liability:</strong> The facility is not responsible for personal injuries, lost items, or disputes between players. Use the courts at your own risk.</p>
+      </div>`,
+      btn:'I Understand',btnClass:'mbtn-p',btnStyle:'',
+    },
+  };
+  const c=content[type]; if(!c) return;
+  openModal(
+    `<div style="display:flex;align-items:center;gap:12px;flex:1">
+      <div class="modal-icon" style="background:${c.iconBg}18;color:${c.iconBg};border:1.5px solid ${c.iconBg}25;flex-shrink:0">
+        <i class="${c.icon}"></i>
+      </div>
+      <div class="modal-title" style="margin:0">${c.title}</div>
+    </div>
+    <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark fa-xs"></i></button>`,
+    `<div class="modal-text">${c.body}</div>
+    <div class="modal-actions">
+      <button class="mbtn mbtn-o" onclick="closeModal()"><i class="fa-solid fa-xmark fa-xs"></i> Close</button>
+      <button class="mbtn ${c.btnClass}" style="${c.btnStyle}" onclick="closeModal()"><i class="fa-solid fa-check fa-xs"></i> ${c.btn}</button>
+    </div>`
+  );
+}
+</script>
+</body>
+</html> 

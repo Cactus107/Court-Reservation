@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Caretaker Dashboard — Maragusan</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+:root{
+  --F:#14532d;--E:#166534;--J:#22c55e;
+  --G:#92400e;--GL:#fcd34d;
+  --I:#fafaf9;--W:#fff;--S:#e7e5e4;--M:#f5f5f4;
+  --K:#1c1917;--A:#78716c;--R:#991b1b;--RL:#fef2f2;
+  --SB:#0f1f14;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--I);color:var(--K);min-height:100vh;}
+.f{font-family:'Fraunces',serif;}
+
+/* LOGIN */
+#login{position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(135deg,#0a1f10 0%,#14532d 60%,#0a1f10 100%);
+  display:flex;align-items:center;justify-content:center;padding:1.5rem;}
+.lb{background:#fff;border-radius:24px;padding:2.5rem;max-width:400px;width:100%;
+  box-shadow:0 30px 80px rgba(0,0,0,.45);
+  animation:loginIn .5s cubic-bezier(.34,1.3,.64,1) both;}
+@keyframes loginIn{from{opacity:0;transform:scale(.94) translateY(-20px);}to{opacity:1;transform:none;}}
+.llogo{width:58px;height:58px;border-radius:18px;background:var(--F);margin:0 auto 1.5rem;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem;
+  box-shadow:0 6px 20px rgba(20,83,45,.35);}
+
+/* LAYOUT */
+#app{display:none;min-height:100vh;flex-direction:row;}
+#app.on{display:flex;}
+.sb{width:252px;min-height:100vh;background:var(--SB);display:flex;flex-direction:column;
+  flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.sb-logo{padding:1.4rem;border-bottom:1px solid rgba(255,255,255,.07);}
+.sb-lm{width:36px;height:36px;border-radius:10px;background:var(--J);
+  display:flex;align-items:center;justify-content:center;color:var(--SB);font-size:.85rem;}
+.sb-t{font-family:'Fraunces',serif;font-weight:700;font-size:.95rem;color:#fff;line-height:1.15;}
+.sb-st{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:2px;}
+.staff-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(234,179,8,.15);
+  border:1px solid rgba(234,179,8,.3);border-radius:20px;padding:.2rem .7rem;
+  font-size:.62rem;font-weight:800;letter-spacing:.06em;color:#fbbf24;}
+.nav-sec{padding:.65rem 1rem .3rem;font-size:.57rem;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.25);}
+.ni{display:flex;align-items:center;gap:9px;padding:.6rem 1rem;margin:.1rem .5rem;
+  border-radius:9px;cursor:pointer;font-size:.81rem;font-weight:600;
+  color:rgba(255,255,255,.5);transition:all .15s;text-decoration:none;}
+.ni:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);}
+.ni.active{background:rgba(34,197,94,.15);color:#fff;border:1px solid rgba(34,197,94,.2);}
+.ni.active i{color:var(--J);}
+.ni i{width:15px;text-align:center;font-size:.8rem;}
+.sb-foot{margin-top:auto;padding:1rem;border-top:1px solid rgba(255,255,255,.07);}
+
+/* MAIN AREA */
+.ma{flex:1;display:flex;flex-direction:column;min-width:0;}
+.tb{background:rgba(250,250,249,.95);border-bottom:1.5px solid var(--S);
+  padding:.8rem 1.6rem;display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(12px);position:sticky;top:0;z-index:50;}
+.pc{flex:1;padding:1.6rem;overflow-y:auto;}
+
+/* ROLE TOPBAR */
+.role-tb{background:linear-gradient(135deg,#fefce8,#fef3c7);border-bottom:1.5px solid #fde68a;padding:.6rem 1.6rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+.staff-role-chip{display:inline-flex;align-items:center;gap:7px;background:#fff;
+  border:1.5px solid #fde68a;border-radius:50px;padding:.27rem .9rem;
+  font-size:.7rem;font-weight:800;color:#92400e;}
+
+/* STAT CARD */
+.sc{background:#fff;border:1.5px solid var(--S);border-radius:16px;padding:1.3rem;
+  box-shadow:0 1px 8px rgba(0,0,0,.05);transition:all .2s;}
+.sc:hover{transform:translateY(-2px);box-shadow:0 5px 18px rgba(0,0,0,.08);}
+.sc-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;
+  justify-content:center;font-size:1.05rem;margin-bottom:.8rem;}
+.sc-v{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:900;color:var(--F);line-height:1;}
+.sc-l{font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--A);margin-top:.2rem;}
+
+/* PANEL */
+.pn{background:#fff;border:1.5px solid var(--S);border-radius:16px;box-shadow:0 1px 8px rgba(0,0,0,.05);}
+.ph{padding:1rem 1.3rem;border-bottom:1.5px solid var(--S);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+.pt{font-family:'Fraunces',serif;font-weight:700;font-size:1rem;color:var(--F);display:flex;align-items:center;gap:7px;}
+.pt i{font-size:.78rem;color:var(--J);}
+.pb{padding:1rem 1.3rem;}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;}
+thead th{font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--A);padding:.55rem .9rem;text-align:left;border-bottom:1.5px solid var(--S);}
+tbody tr{border-bottom:1px solid rgba(231,229,228,.6);transition:background .12s;}
+tbody tr:hover{background:rgba(34,197,94,.035);}
+tbody td{padding:.7rem .9rem;font-size:.81rem;color:var(--K);}
+tbody tr:last-child{border-bottom:none;}
+
+/* BADGE */
+.bg{display:inline-flex;align-items:center;gap:3px;padding:.18rem .6rem;border-radius:8px;font-size:.63rem;font-weight:800;}
+.bg-g{background:#dcfce7;color:#16a34a;}
+.bg-a{background:var(--M);color:var(--A);}
+.bg-r{background:var(--RL);color:var(--R);}
+.bg-y{background:#fef3c7;color:#d97706;}
+
+/* SPORT PILL */
+.sp-pill{display:inline-flex;align-items:center;gap:4px;padding:.2rem .65rem;border-radius:8px;font-size:.7rem;font-weight:800;}
+
+/* FORM */
+.fl{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--A);margin-bottom:4px;display:flex;align-items:center;gap:4px;}
+.fi{width:100%;background:#fff;border:1.5px solid var(--S);border-radius:9px;
+  padding:.58rem .82rem .58rem 2.1rem;color:var(--K);font-family:'DM Sans',sans-serif;
+  font-size:.83rem;outline:none;transition:all .15s;}
+.fi:focus{border-color:var(--J);box-shadow:0 0 0 3px rgba(34,197,94,.1);}
+.fi::placeholder{color:rgba(120,113,108,.38);}
+.fi.ni2{padding-left:.82rem;}
+.fw{position:relative;}
+.fw .ic{position:absolute;left:.72rem;top:50%;transform:translateY(-50%);
+  color:var(--A);font-size:.72rem;opacity:.45;pointer-events:none;}
+.fw textarea~.ic{top:.72rem;transform:none;}
+
+/* BUTTON */
+.bs{display:inline-flex;align-items:center;gap:5px;padding:.38rem .8rem;
+  border-radius:8px;font-size:.74rem;font-weight:700;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:all .15s;}
+.bp{background:var(--F);color:#fff;box-shadow:0 2px 10px rgba(20,83,45,.18);}
+.bp:hover{background:var(--E);transform:translateY(-1px);}
+.bo{background:transparent;color:var(--A);border:1.5px solid var(--S);}
+.bo:hover{border-color:var(--J);color:var(--F);background:rgba(34,197,94,.06);}
+.bdr{background:var(--RL);color:var(--R);border:1px solid rgba(153,27,27,.15);}
+.bdr:hover{background:rgba(153,27,27,.12);}
+
+/* AVAIL */
+.av-ok{background:#f0fdf4;border:1.5px solid #86efac;border-radius:9px;padding:.55rem .8rem;font-size:.78rem;font-weight:600;color:#16a34a;display:flex;align-items:center;gap:6px;}
+.av-err{background:var(--RL);border:1.5px solid rgba(153,27,27,.2);border-radius:9px;padding:.55rem .8rem;font-size:.78rem;font-weight:600;color:var(--R);display:flex;align-items:center;gap:6px;}
+
+/* MINI CAL */
+.mc{border-radius:7px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  font-size:.74rem;font-weight:500;cursor:pointer;transition:all .13s;position:relative;}
+.mc:hover:not(.dis):not(.ot){background:#dcfce7;}
+.mc.sel{background:var(--F);color:#fff;font-weight:700;}
+.mc.tod{border:2px solid var(--J);color:var(--E);font-weight:700;}
+.mc.dis{opacity:.25;cursor:default;}
+.mc.ot{opacity:.2;cursor:default;}
+.mc.hr::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:3px;height:3px;border-radius:50%;background:#d97706;}
+
+/* MODAL */
+.ov{position:fixed;inset:0;z-index:9999;background:rgba(15,31,20,.25);
+  backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;
+  padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .22s;}
+.ov.on{opacity:1;pointer-events:all;}
+.mb{background:#fff;border-radius:20px;border:1.5px solid var(--S);
+  padding:1.85rem;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.14);
+  transform:scale(.93) translateY(12px);transition:transform .28s cubic-bezier(.34,1.3,.64,1);}
+.ov.on .mb{transform:scale(1) translateY(0);}
+
+/* TIMELINE */
+.tli{display:flex;gap:10px;padding:.55rem 0;}
+.tld{width:30px;height:30px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;}
+
+/* ANIM */
+@keyframes fu{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.fu{animation:fu .28s ease both;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5);}60%{box-shadow:0 0 0 5px rgba(34,197,94,0);}}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:rgba(34,197,94,.18);border-radius:10px;}
+</style>
+</head>
+<body>
+
+<!-- Auth guard: handled by JS on load -->
+
+<!-- APP -->
+<div id="app" style="display:flex;min-height:100vh;flex-direction:row;">
+  <!-- SIDEBAR -->
+  <aside class="sb" id="sb">
+    <div class="sb-logo">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:.65rem">
+        <div class="sb-lm"><i class="fa-solid fa-flag-checkered fa-sm"></i></div>
+        <div><div class="sb-t">Maragusan</div><div class="sb-st">Court Reserve</div></div>
+      </div>
+      <div class="staff-chip"><i class="fa-solid fa-shield-halved fa-xs"></i> Staff Dashboard</div>
+    </div>
+    <div style="padding:.4rem 0;flex:1">
+      <div class="nav-sec">Overview</div>
+      <a class="ni active" id="nv-dash" onclick="nav('dash')"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a class="ni" id="nv-all" onclick="nav('all')"><i class="fa-solid fa-calendar-check"></i> All Bookings <span id="sb-cnt" style="margin-left:auto;background:rgba(34,197,94,.18);color:var(--J);font-size:.58rem;font-weight:800;padding:.12rem .45rem;border-radius:6px">0</span></a>
+      <a class="ni" id="nv-sched" onclick="nav('sched')"><i class="fa-solid fa-table-list"></i> Today's Schedule</a>
+      <a class="ni" id="nv-courts" onclick="nav('courts')"><i class="fa-solid fa-map-location-dot"></i> Court Status</a>
+      <div class="nav-sec" style="margin-top:.5rem">Manage</div>
+      <a class="ni" id="nv-add" onclick="nav('add')"><i class="fa-solid fa-plus"></i> Add Booking</a>
+      <a class="ni" id="nv-accts" onclick="nav('accts')" style="display:none"><i class="fa-solid fa-users-gear"></i> Manage Accounts</a>
+      <a class="ni" id="nv-admin" href="admin.html" style="display:none"><i class="fa-solid fa-user-plus"></i> Create Account</a>
+      <a class="ni" href="reserve.html"><i class="fa-solid fa-arrow-up-right-from-square"></i> Client Portal</a>
+      <a class="ni" href="index.html"><i class="fa-solid fa-house"></i> Homepage</a>
+    </div>
+    <div class="sb-foot">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:.65rem">
+        <div id="sb-avatar" style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--J),var(--E));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.82rem">?</div>
+        <div>
+          <div id="sb-name" style="font-size:.82rem;font-weight:700;color:#fff">Loading...</div>
+          <div id="sb-role" style="font-size:.62rem;color:rgba(255,255,255,.35)">Caretaker</div>
+        </div>
+      </div>
+      <button onclick="logout()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:.5rem;border-radius:9px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.45);font-size:.76rem;font-weight:600;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif"
+        onmouseover="this.style.background='rgba(255,255,255,.08)';this.style.color='#fff'"
+        onmouseout="this.style.background='transparent';this.style.color='rgba(255,255,255,.45)'">
+        <i class="fa-solid fa-arrow-right-from-bracket fa-xs"></i> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="ma">
+    <!-- ROLE TOPBAR -->
+    <div class="role-tb">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="staff-role-chip"><i class="fa-solid fa-user-shield fa-xs"></i> Caretaker Dashboard</div>
+        <span style="font-size:.76rem;color:#92400e;font-weight:500">You have full access to manage all reservations</span>
+      </div>
+      <a href="reserve.html" style="font-size:.73rem;font-weight:700;color:#b45309;text-decoration:none;display:flex;align-items:center;gap:5px;opacity:.8;transition:opacity .15s" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.8'">
+        <i class="fa-solid fa-person-running fa-xs"></i> View Client Portal →
+      </a>
+    </div>
+    <!-- TOPBAR -->
+    <div class="tb">
+      <div class="f" id="pg-title" style="font-size:1.25rem;font-weight:700;color:var(--F)">Dashboard</div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="font-size:.76rem;color:var(--A);display:flex;align-items:center;gap:5px"><i class="fa-solid fa-calendar fa-xs" style="color:var(--J)"></i><span id="date-lbl"></span></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--J);animation:pulse 2s infinite;flex-shrink:0"></div>
+        <span style="font-size:.7rem;font-weight:700;color:#16a34a">Live</span>
+      </div>
+    </div>
+
+    <!-- PAGES -->
+    <div class="pc">
+
+      <!-- DASHBOARD -->
+      <div id="pg-dash">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+          <div class="sc"><div class="sc-icon" style="background:#dcfce7;color:#16a34a"><i class="fa-solid fa-calendar-check"></i></div><div class="sc-v" id="st-tot">0</div><div class="sc-l">Total Bookings</div></div>
+          <div class="sc"><div class="sc-icon" style="background:#fef3c7;color:#d97706"><i class="fa-solid fa-clock"></i></div><div class="sc-v" id="st-tod">0</div><div class="sc-l">Today's Bookings</div></div>
+          <div class="sc"><div class="sc-icon" style="background:#e0f2fe;color:#0369a1"><i class="fa-solid fa-arrow-trend-up"></i></div><div class="sc-v" id="st-up">0</div><div class="sc-l">Upcoming</div></div>
+          <div class="sc"><div class="sc-icon" style="background:var(--M);color:var(--A)"><i class="fa-solid fa-check-double"></i></div><div class="sc-v" id="st-past">0</div><div class="sc-l">Completed</div></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="pn lg:col-span-2">
+            <div class="ph"><div class="pt"><i class="fa-solid fa-clock-rotate-left"></i> Recent Bookings</div><button class="bs bo" onclick="nav('all')">View All <i class="fa-solid fa-arrow-right fa-xs"></i></button></div>
+            <div style="overflow-x:auto"><table><thead><tr><th>Sport</th><th>Name</th><th>Date</th><th>Time</th><th>Status</th><th>By</th></tr></thead><tbody id="rec-tb"></tbody></table></div>
+          </div>
+          <div class="pn">
+            <div class="ph"><div class="pt"><i class="fa-solid fa-chart-bar"></i> Court Usage</div></div>
+            <div class="pb space-y-3" id="usage"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+          <div class="pn">
+            <div class="ph">
+              <div class="pt"><i class="fa-solid fa-calendar-days"></i> Calendar</div>
+              <div style="display:flex;align-items:center;gap:5px">
+                <button class="bs bo" style="padding:.28rem .55rem" onclick="mcm(-1)"><i class="fa-solid fa-chevron-left fa-xs"></i></button>
+                <span id="mc-lbl" class="f" style="font-size:.85rem;font-weight:700;color:var(--F);min-width:115px;text-align:center"></span>
+                <button class="bs bo" style="padding:.28rem .55rem" onclick="mcm(1)"><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+              </div>
+            </div>
+            <div class="pb">
+              <div class="grid grid-cols-7 gap-1 mb-1">
+                <div style="font-size:.55rem;font-weight:800;letter-spacing:.05em;color:var(--A);text-align:center;padding:.2rem 0">Su</div>
+                <div style="font-size:.55rem;font-weight:800;letter-spacing:.05em;color:var(--A);text-align:center;padding:.2rem 0">Mo</div>
+                <div style="font-size:.55rem;font-weight:800;letter-spacing:.05em;color:var(--A);text-align:center;padding:.2rem 0">Tu</div>
+                <div style="font-size:.55rem;font-weight:800;letter-spacing:.05em;color:var(--A);text-align:center;padding:.2rem 0">We</div>
+                <div style="font-size:.55rem;font-weight:800;letter-spacing:.05em;color:var(--A);text-align:center;padding:.2rem 0">Th</div>
+                <div style="font-size:.55rem;font-weight:800;letter-spacing:.05em;color:var(--A);text-align:center;padding:.2rem 0">Fr</div>
+                <div style="font-size:.55rem;font-weight:800;letter-spacing:.05em;color:var(--A);text-align:center;padding:.2rem 0">Sa</div>
+              </div>
+              <div class="grid grid-cols-7 gap-1" id="mc-grid"></div>
+            </div>
+          </div>
+          <div class="pn">
+            <div class="ph"><div class="pt"><i class="fa-solid fa-sun"></i> Today's Activity</div><span id="tod-lbl" style="font-size:.72rem;color:var(--A)"></span></div>
+            <div id="tod-inner" style="max-height:220px;overflow-y:auto;padding:.75rem 1rem"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALL BOOKINGS -->
+      <div id="pg-all" class="hidden">
+        <div class="pn">
+          <div class="ph" style="flex-wrap:wrap;gap:.5rem">
+            <div class="pt"><i class="fa-solid fa-table-list"></i> All Reservations</div>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-left:auto">
+              <div class="fw"><i class="fa-solid fa-magnifying-glass ic"></i><input class="fi" type="text" id="srch" placeholder="Search name/phone..." oninput="renderAll()" style="width:185px"/></div>
+              <div class="fw"><i class="fa-solid fa-filter ic" style="font-size:.68rem;left:.65rem"></i><select class="fi" id="f-sp" onchange="renderAll()" style="width:120px;padding:.58rem .7rem .58rem 1.9rem"><option value="">All Sports</option><option value="zumba">Zumba</option><option value="tennis">Tennis</option><option value="volleyball">Volleyball</option><option value="pickleball">Pickleball</option></select></div>
+              <div class="fw"><select class="fi ni2" id="f-st" onchange="renderAll()" style="width:115px"><option value="">All Status</option><option value="up">Upcoming</option><option value="past">Past</option></select></div>
+              <button class="bs bp" onclick="nav('add')"><i class="fa-solid fa-plus"></i> Add</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>#</th><th>Sport</th><th>Name</th><th>Phone</th><th>Date</th><th>Time</th><th>Pax</th><th>Status</th><th>Source</th><th>Action</th></tr></thead>
+              <tbody id="all-tb"></tbody>
+            </table>
+          </div>
+          <div id="no-bk" class="hidden" style="text-align:center;padding:3rem;color:var(--A)"><i class="fa-solid fa-calendar-xmark" style="font-size:2rem;opacity:.25;display:block;margin-bottom:.65rem"></i>No bookings found.</div>
+          <div style="padding:.7rem 1.3rem;border-top:1.5px solid var(--S);font-size:.74rem;color:var(--A);display:flex;align-items:center;justify-content:space-between">
+            <span id="bk-lbl">0 bookings</span>
+            <button onclick="confirmClearAll()" class="bs bdr"><i class="fa-solid fa-trash-can fa-xs"></i> Clear All</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TODAY SCHEDULE -->
+      <div id="pg-sched" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4" id="sched-grid"></div>
+        <div id="no-sched" class="hidden pn" style="text-align:center;padding:4rem;color:var(--A)"><i class="fa-solid fa-calendar-xmark" style="font-size:2.5rem;opacity:.22;display:block;margin-bottom:1rem"></i><div class="f" style="font-size:1.1rem;font-weight:700;color:var(--F);margin-bottom:.35rem">No Bookings Today</div><div style="font-size:.82rem">Use Add Booking to log walk-ins.</div></div>
+      </div>
+
+      <!-- COURT STATUS -->
+      <div id="pg-courts" class="hidden">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="ct-grid"></div>
+      </div>
+
+      <!-- ADD BOOKING -->
+      <div id="pg-add" class="hidden">
+        <div style="max-width:520px">
+          <div style="background:#fef3c7;border:1.5px solid #fde68a;border-radius:13px;padding:.85rem 1rem;margin-bottom:1.25rem;display:flex;gap:9px;align-items:flex-start">
+            <i class="fa-solid fa-user-shield" style="color:#d97706;margin-top:2px;flex-shrink:0"></i>
+            <div style="font-size:.79rem;color:#92400e;line-height:1.6"><strong>Caretaker Action:</strong> Use this form to add walk-in players or phone reservations on behalf of clients. This booking will be visible to all — including public reservations from the client portal.</div>
+          </div>
+          <div class="pn">
+            <div class="ph"><div class="pt"><i class="fa-solid fa-plus"></i> Add New Booking</div></div>
+            <div class="pb" style="display:flex;flex-direction:column;gap:.9rem">
+              <div class="grid grid-cols-2 gap-3">
+                <div><div class="fl"><i class="fa-solid fa-trophy" style="color:var(--J)"></i> Sport</div><div class="fw"><i class="fa-solid fa-filter ic"></i><select class="fi" id="a-sp" onchange="checkConflict()"><option value="zumba">Zumba</option><option value="tennis">Tennis</option><option value="volleyball">Volleyball</option><option value="pickleball">Pickleball</option></select></div></div>
+                <div><div class="fl"><i class="fa-solid fa-calendar" style="color:var(--J)"></i> Date</div><div class="fw"><i class="fa-solid fa-calendar ic"></i><input class="fi" type="date" id="a-dt" onchange="checkConflict()"/></div></div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><div class="fl"><i class="fa-solid fa-play" style="color:var(--J)"></i> Start Time</div><div class="fw"><i class="fa-solid fa-clock ic"></i><input class="fi" type="time" id="a-st" onchange="checkConflict()"/></div></div>
+                <div><div class="fl"><i class="fa-solid fa-stop" style="color:#d97706"></i> End Time</div><div class="fw"><i class="fa-solid fa-clock ic"></i><input class="fi" type="time" id="a-en" onchange="checkConflict()"/></div></div>
+              </div>
+              <div id="a-err" class="hidden av-err"><i class="fa-solid fa-triangle-exclamation"></i><span id="a-em"></span></div>
+              <div id="a-ok" class="hidden av-ok"><i class="fa-solid fa-circle-check"></i> Slot is available — ready to book!</div>
+              <div><div class="fl"><i class="fa-solid fa-user" style="color:var(--J)"></i> Client Name</div><div class="fw"><i class="fa-solid fa-user ic"></i><input class="fi" type="text" id="a-nm" placeholder="Full name"/></div></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><div class="fl"><i class="fa-solid fa-phone" style="color:var(--J)"></i> Phone</div><div class="fw"><i class="fa-solid fa-phone ic"></i><input class="fi" type="tel" id="a-ph" placeholder="09xx-xxx-xxxx"/></div></div>
+                <div><div class="fl"><i class="fa-solid fa-users" style="color:var(--J)"></i> Participants</div><div class="fw"><i class="fa-solid fa-users ic"></i><input class="fi" type="number" id="a-px" min="1" max="30" value="1"/></div></div>
+              </div>
+              <div><div class="fl"><i class="fa-solid fa-note-sticky" style="color:var(--J)"></i> Notes</div><div class="fw"><i class="fa-solid fa-note-sticky ic" style="top:.72rem;transform:none"></i><textarea class="fi" id="a-nt" rows="2" placeholder="Optional..."></textarea></div></div>
+              <div style="display:flex;gap:.6rem;padding-top:.25rem">
+                <button onclick="submitAdd()" class="bs bp" style="padding:.6rem 1.4rem;font-size:.82rem"><i class="fa-solid fa-circle-check"></i> Add Booking</button>
+                <button onclick="nav('all')" class="bs bo" style="padding:.6rem 1.1rem;font-size:.82rem">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANAGE ACCOUNTS (admin only) -->
+      <div id="pg-accts" class="hidden">
+        <div class="pn">
+          <div class="ph" style="flex-wrap:wrap;gap:.5rem">
+            <div class="pt"><i class="fa-solid fa-users-gear"></i> Caretaker Accounts</div>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:.75rem">
+              <span id="accts-count" style="font-size:.75rem;color:var(--A)"></span>
+              <a href="auth.html" class="bs bp" style="text-decoration:none;padding:.38rem .85rem"><i class="fa-solid fa-user-plus fa-xs"></i> Register New</a>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Name & Username</th><th>Email</th><th>Phone</th><th>Role</th><th>Joined</th><th>Action</th></tr></thead>
+              <tbody id="accts-list"></tbody>
+            </table>
+          </div>
+        </div>
+        <div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:.85rem 1rem;margin-top:1rem;display:flex;gap:9px;align-items:flex-start">
+          <i class="fa-solid fa-circle-info" style="color:#1d4ed8;margin-top:2px;flex-shrink:0"></i>
+          <div style="font-size:.78rem;color:#1e40af;line-height:1.6">
+            <strong>Admin tip:</strong> To add more caretaker accounts, send them to the <a href="auth.html" style="color:#1d4ed8;font-weight:700">registration page</a>. Admins require a special registration key. Only administrators can view and delete accounts from this panel.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /pc -->
+  </div><!-- /ma -->
+</div><!-- /app -->
+
+<!-- MODAL -->
+<div class="ov" id="ov" onclick="if(event.target===this)cm()">
+  <div class="mb" id="mb"></div>
+</div>
+
+<script>
+const SP={
+  zumba:     {label:'Zumba',     fa:'fa-solid fa-music',                   color:'#16a34a',bg:'#dcfce7',court:'Covered Court A'},
+  tennis:    {label:'Tennis',    fa:'fa-solid fa-baseball-bat-ball',        color:'#d97706',bg:'#fef3c7',court:'Hard Court B'},
+  volleyball:{label:'Volleyball',fa:'fa-solid fa-volleyball',               color:'#b45309',bg:'#fffbeb',court:'Open Court C'},
+  pickleball:{label:'Pickleball',fa:'fa-solid fa-table-tennis-paddle-ball', color:'#0369a1',bg:'#e0f2fe',court:'Multi-Use D'},
+};
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let reservations=JSON.parse(localStorage.getItem('mara_reservations')||'[]');
+let mcy=new Date().getFullYear(),mcm2=new Date().getMonth();
+const SESSION_KEY='mara_ct_session';
+const ACCOUNTS_KEY='mara_ct_accounts';
+let currentUser=null;
+
+// ── AUTH GUARD ────────────────────────────────────────────────
+function checkAuth(){
+  const raw=sessionStorage.getItem(SESSION_KEY)||localStorage.getItem(SESSION_KEY);
+  if(!raw){ window.location.href='auth.html'; return false; }
+  try{
+    currentUser=JSON.parse(raw);
+    // Verify account still exists
+    const accounts=getAccounts();
+    if(!accounts.find(a=>a.id===currentUser.id)){ logout(); return false; }
+    return true;
+  }catch(e){ logout(); return false; }
+}
+function logout(){
+  sessionStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(SESSION_KEY);
+  window.location.href='auth.html';
+}
+function getAccounts(){
+  return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||'[]');
+}
+function saveAccounts(a){ localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(a)); }
+function hashPw(pw){
+  let h=0;for(let i=0;i<pw.length;i++)h=((h<<5)-h)+pw.charCodeAt(i),h|=0;
+  return'h_'+Math.abs(h).toString(36)+'_'+pw.length;
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+function init(){
+  if(!checkAuth()) return;
+  // Set sidebar user info
+  const initials=(currentUser.firstName||'?')[0]+(currentUser.lastName||'')[0]||'?';
+  document.getElementById('sb-avatar').textContent=initials;
+  document.getElementById('sb-name').textContent=currentUser.firstName+' '+currentUser.lastName;
+  document.getElementById('sb-role').textContent=currentUser.role||'Caretaker';
+  // Show accounts nav only for admins
+  if(currentUser.role==='admin'){
+    document.getElementById('nv-accts').style.display='flex';
+    document.getElementById('nv-admin').style.display='flex';
+  }
+  const now=new Date();
+  document.getElementById('date-lbl').textContent=now.toLocaleDateString('en-PH',{weekday:'short',month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('tod-lbl').textContent=now.toLocaleDateString('en-PH',{month:'short',day:'numeric'});
+  const ai=document.getElementById('a-dt'); if(ai) ai.min=fd(now);
+  renderDash(); renderMiniCal(); nav('dash');
+}
+
+// ── NAV ───────────────────────────────────────────────────────
+function nav(p){
+  ['dash','all','sched','courts','add','accts'].forEach(x=>{
+    document.getElementById('pg-'+x)?.classList.toggle('hidden',x!==p);
+    const n=document.getElementById('nv-'+x);
+    if(n)n.classList.toggle('active',x===p);
+  });
+  const titles={dash:'Dashboard',all:'All Bookings',sched:"Today's Schedule",courts:'Court Status',add:'Add Booking',accts:'Manage Accounts'};
+  document.getElementById('pg-title').textContent=titles[p]||p;
+  if(p==='all') renderAll();
+  if(p==='sched') renderSched();
+  if(p==='courts') renderCourts();
+  if(p==='accts') renderAccts();
+}
+
+// ── MANAGE ACCOUNTS (admin only) ──────────────────────────────
+function renderAccts(){
+  if(currentUser.role!=='admin') return;
+  const accounts=getAccounts();
+  const el=document.getElementById('accts-list');
+  if(!el) return;
+  el.innerHTML=accounts.map(a=>{
+    const isSelf=a.id===currentUser.id;
+    const rc=a.role==='admin'?'#d97706':a.role==='staff'?'#0369a1':'#16a34a';
+    const rb=a.role==='admin'?'#fef3c7':a.role==='staff'?'#e0f2fe':'#dcfce7';
+    return`<tr>
+      <td><div style="display:flex;align-items:center;gap:9px">
+        <div style="width:32px;height:32px;border-radius:50%;background:${rc};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.72rem;flex-shrink:0">${a.firstName[0]}${a.lastName[0]}</div>
+        <div><div style="font-weight:700;font-size:.83rem">${a.firstName} ${a.lastName} ${isSelf?'<span style="background:#dcfce7;color:#15803d;font-size:.58rem;font-weight:800;padding:.1rem .4rem;border-radius:5px;letter-spacing:.05em">YOU</span>':''}</div><div style="font-size:.7rem;color:var(--A)">@${a.username}</div></div>
+      </div></td>
+      <td style="color:var(--A);font-size:.8rem">${a.email||'—'}</td>
+      <td style="color:var(--A);font-size:.8rem">${a.phone||'—'}</td>
+      <td><span class="bg" style="background:${rb};color:${rc}">${a.role}</span></td>
+      <td style="font-size:.72rem;color:var(--A)">${new Date(a.createdAt).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'})}</td>
+      <td>${!isSelf?`<button onclick="deleteAccount(${a.id})" class="bs bdr" style="padding:.28rem .55rem" title="Remove account"><i class="fa-solid fa-trash fa-xs"></i></button>`:''}</td>
+    </tr>`;
+  }).join('');
+  setT('accts-count',accounts.length+' account'+(accounts.length!==1?'s':''));
+}
+function deleteAccount(id){
+  const accounts=getAccounts();
+  const acc=accounts.find(a=>a.id===id);
+  if(!acc) return;
+  confirmModal(
+    `Remove <strong>${acc.firstName} ${acc.lastName}</strong>?`,
+    `Their account (@${acc.username}) will be permanently deleted and they will no longer be able to log in to the dashboard.`,
+    'fa-solid fa-user-xmark','#fef3c7','#d97706',
+    'Remove Account','fa-solid fa-trash-can',
+    ()=>{
+      const updated=getAccounts().filter(a=>a.id!==id);
+      saveAccounts(updated); renderAccts();
+      showM('ok','Account Removed',`<strong>${acc.firstName} ${acc.lastName}</strong>'s account has been deleted.`);
+    }
+  );
+}
+
+// ── SAVE ──────────────────────────────────────────────────────
+function save(){localStorage.setItem('mara_reservations',JSON.stringify(reservations));}
+
+// ── DASHBOARD ─────────────────────────────────────────────────
+function renderDash(){
+  const now=new Date(); now.setHours(0,0,0,0);
+  const ts=fd(now);
+  const todR=reservations.filter(r=>r.date===ts);
+  const up=reservations.filter(r=>new Date(r.date+'T00:00:00')>now);
+  const past=reservations.filter(r=>new Date(r.date+'T23:59:00')<new Date());
+  setT('st-tot',reservations.length); setT('st-tod',todR.length);
+  setT('st-up',up.length); setT('st-past',past.length);
+  setT('sb-cnt',reservations.length);
+
+  // Recent table
+  const rec=[...reservations].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,10);
+  const tb=document.getElementById('rec-tb');
+  tb.innerHTML=rec.length?rec.map(r=>{
+    const s=SP[r.sport];const ip=new Date(r.date+'T23:59:00')<new Date();
+    const src=r.source==='caretaker'?`<span class="bg bg-y"><i class="fa-solid fa-shield-halved fa-xs"></i> Staff</span>`:`<span class="bg bg-g"><i class="fa-solid fa-person-running fa-xs"></i> Client</span>`;
+    return`<tr><td><span class="sp-pill" style="background:${s.bg};color:${s.color}"><i class="${s.fa}"></i> ${s.label}</span></td><td style="font-weight:700">${r.name}</td><td>${fmtD2(r.date)}</td><td style="white-space:nowrap">${f12(r.startTime)} – ${f12(r.endTime)}</td><td><span class="bg ${ip?'bg-a':'bg-g'}">${ip?'Past':'Upcoming'}</span></td><td>${src}</td></tr>`;
+  }).join(''):'<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--A);opacity:.5">No bookings yet</td></tr>';
+
+  // Usage bars
+  const ug=document.getElementById('usage'); ug.innerHTML='';
+  Object.entries(SP).forEach(([k,s])=>{
+    const cnt=reservations.filter(r=>r.sport===k).length;
+    const pct=reservations.length?Math.round(cnt/reservations.length*100):0;
+    ug.innerHTML+=`<div><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="display:flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;color:var(--K)"><i class="${s.fa}" style="color:${s.color};font-size:.72rem"></i> ${s.label}</span><span style="font-size:.7rem;color:var(--A);font-weight:700">${cnt}</span></div><div style="height:5px;background:var(--S);border-radius:10px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${s.color};border-radius:10px;transition:width .6s"></div></div></div>`;
+  });
+
+  // Today timeline
+  const ti=document.getElementById('tod-inner');
+  const sorted=[...todR].sort((a,b)=>a.startTime.localeCompare(b.startTime));
+  ti.innerHTML=sorted.length?sorted.map(r=>{
+    const s=SP[r.sport];
+    const src=r.source==='caretaker'?'<i class="fa-solid fa-shield-halved" style="color:#d97706;font-size:.6rem"></i>':'<i class="fa-solid fa-person-running" style="color:var(--J);font-size:.6rem"></i>';
+    return`<div class="tli"><div class="tld" style="background:${s.bg};color:${s.color}"><i class="${s.fa}"></i></div><div style="flex:1"><div style="font-weight:700;font-size:.82rem;display:flex;align-items:center;gap:5px">${r.name} ${src}</div><div style="font-size:.7rem;color:var(--A)">${s.label} · ${f12(r.startTime)} – ${f12(r.endTime)}</div></div></div>`;
+  }).join(''):'<div style="text-align:center;padding:1.5rem;color:var(--A);font-size:.8rem;opacity:.55"><i class="fa-solid fa-sun" style="display:block;font-size:1.4rem;opacity:.28;margin-bottom:.5rem"></i>No activity today</div>';
+  renderMiniCal();
+}
+
+// ── ALL BOOKINGS ──────────────────────────────────────────────
+function renderAll(){
+  const q=(document.getElementById('srch').value||'').toLowerCase();
+  const fs=document.getElementById('f-sp').value;
+  const fst=document.getElementById('f-st').value;
+  const now=new Date();
+  let data=[...reservations].sort((a,b)=>new Date(b.date+'T'+b.startTime)-new Date(a.date+'T'+a.startTime));
+  if(q) data=data.filter(r=>r.name.toLowerCase().includes(q)||r.phone.includes(q));
+  if(fs) data=data.filter(r=>r.sport===fs);
+  if(fst==='up') data=data.filter(r=>new Date(r.date+'T23:59:00')>=now);
+  if(fst==='past') data=data.filter(r=>new Date(r.date+'T23:59:00')<now);
+  const tb=document.getElementById('all-tb');
+  const no=document.getElementById('no-bk');
+  document.getElementById('bk-lbl').textContent=data.length+' booking'+(data.length!==1?'s':'');
+  tb.innerHTML=''; no.classList.toggle('hidden',!!data.length);
+  data.forEach((r,i)=>{
+    const s=SP[r.sport];const ip=new Date(r.date+'T23:59:00')<now;
+    const src=r.source==='caretaker'?`<span class="bg bg-y"><i class="fa-solid fa-shield-halved fa-xs"></i> Staff</span>`:`<span class="bg bg-g"><i class="fa-solid fa-person-running fa-xs"></i> Client</span>`;
+    tb.innerHTML+=`<tr>
+      <td style="color:var(--A);font-size:.72rem">#${i+1}</td>
+      <td><span class="sp-pill" style="background:${s.bg};color:${s.color}"><i class="${s.fa}"></i> ${s.label}</span></td>
+      <td style="font-weight:700">${r.name}</td>
+      <td style="color:var(--A)">${r.phone}</td>
+      <td>${fmtD2(r.date)}</td>
+      <td style="white-space:nowrap">${f12(r.startTime)} – ${f12(r.endTime)}</td>
+      <td style="text-align:center">${r.participants||1}</td>
+      <td><span class="bg ${ip?'bg-a':'bg-g'}">${ip?'Past':'Upcoming'}</span></td>
+      <td>${src}</td>
+      <td style="white-space:nowrap">
+        <button onclick="viewBk(${r.id})" class="bs bo" style="padding:.28rem .55rem;margin-right:3px"><i class="fa-solid fa-eye fa-xs"></i></button>
+        <button onclick="delBk(${r.id})" class="bs bdr" style="padding:.28rem .55rem"><i class="fa-solid fa-trash fa-xs"></i></button>
+      </td>
+    </tr>`;
+  });
+}
+
+// ── TODAY SCHEDULE ────────────────────────────────────────────
+function renderSched(){
+  const now=new Date(); now.setHours(0,0,0,0);
+  const ts=fd(now); let any=false;
+  const g=document.getElementById('sched-grid'); g.innerHTML='';
+  Object.entries(SP).forEach(([k,s])=>{
+    const r=reservations.filter(x=>x.date===ts&&x.sport===k).sort((a,b)=>a.startTime.localeCompare(b.startTime));
+    if(r.length) any=true;
+    g.innerHTML+=`<div class="pn"><div class="ph"><div class="pt"><i class="${s.fa}" style="color:${s.color}"></i> ${s.label}</div><span style="font-size:.7rem;color:var(--A)">${s.court}</span></div><div class="pb">${r.length?r.map(x=>{
+      const src=x.source==='caretaker'?'<i class="fa-solid fa-shield-halved" style="color:#d97706;font-size:.6rem" title="Added by caretaker"></i>':'<i class="fa-solid fa-person-running" style="color:var(--J);font-size:.6rem" title="Client booking"></i>';
+      return`<div style="display:flex;align-items:center;gap:9px;padding:.45rem 0;border-bottom:1px solid var(--S)"><div style="width:38px;height:38px;border-radius:10px;background:${s.bg};display:flex;align-items:center;justify-content:center;color:${s.color};flex-shrink:0"><i class="${s.fa}"></i></div><div style="flex:1"><div style="font-weight:700;font-size:.82rem;display:flex;align-items:center;gap:5px">${x.name} ${src}</div><div style="font-size:.7rem;color:var(--A)">${f12(x.startTime)} – ${f12(x.endTime)} · ${x.participants||1} pax</div></div><button onclick="delBk(${x.id})" class="bs bdr" style="padding:.28rem .5rem"><i class="fa-solid fa-xmark fa-xs"></i></button></div>`;
+    }).join(''):'<div style="text-align:center;padding:1.25rem;color:var(--A);font-size:.78rem;opacity:.55"><i class="fa-solid fa-calendar-xmark" style="display:block;font-size:1.2rem;opacity:.3;margin-bottom:.4rem"></i>No bookings today</div>'}</div></div>`;
+  });
+  document.getElementById('no-sched').classList.toggle('hidden',any);
+}
+
+// ── COURT STATUS ──────────────────────────────────────────────
+function renderCourts(){
+  const now=new Date();
+  const ts=fd(new Date(now.getFullYear(),now.getMonth(),now.getDate()));
+  const g=document.getElementById('ct-grid'); g.innerHTML='';
+  Object.entries(SP).forEach(([k,s])=>{
+    const tod=reservations.filter(r=>r.date===ts&&r.sport===k).sort((a,b)=>a.startTime.localeCompare(b.startTime));
+    const cur=tod.find(r=>new Date(ts+'T'+r.startTime)<=now&&new Date(ts+'T'+r.endTime)>=now);
+    const nxt=tod.find(r=>new Date(ts+'T'+r.startTime)>now);
+    const st=cur?'In Use':nxt?'Next Up':'Free';
+    const stc=cur?'#d97706':nxt?'#0369a1':'#16a34a';
+    const stb=cur?'#fef3c7':nxt?'#e0f2fe':'#dcfce7';
+    g.innerHTML+=`<div class="pn fu"><div class="ph"><div class="pt"><i class="${s.fa}" style="color:${s.color}"></i> ${s.label} · ${s.court}</div><span class="bg" style="background:${stb};color:${stc}"><i class="fa-solid fa-circle" style="font-size:.38rem"></i> ${st}</span></div><div class="pb">
+      ${cur?`<div style="background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:.7rem .9rem;margin-bottom:.75rem"><div style="font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#d97706;margin-bottom:.3rem"><i class="fa-solid fa-person-running"></i> In Use Now</div><div style="font-weight:700;color:var(--K)">${cur.name}</div><div style="font-size:.72rem;color:var(--A)">${f12(cur.startTime)} – ${f12(cur.endTime)} · ${cur.participants||1} pax</div></div>`:''}
+      ${nxt?`<div style="background:#e0f2fe;border:1px solid #bae6fd;border-radius:10px;padding:.7rem .9rem;margin-bottom:.75rem"><div style="font-size:.62px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#0369a1;margin-bottom:.3rem;font-size:.62rem"><i class="fa-solid fa-clock"></i> Up Next</div><div style="font-weight:700;color:var(--K)">${nxt.name}</div><div style="font-size:.72rem;color:var(--A)">${f12(nxt.startTime)} – ${f12(nxt.endTime)}</div></div>`:''}
+      <div style="font-size:.73rem;color:var(--A)">${tod.length} booking${tod.length!==1?'s':''} today</div>
+    </div></div>`;
+  });
+}
+
+// ── MINI CAL ──────────────────────────────────────────────────
+function mcm(d){mcm2+=d;if(mcm2>11){mcm2=0;mcy++;}if(mcm2<0){mcm2=11;mcy--;}renderMiniCal();}
+function renderMiniCal(){
+  setT('mc-lbl',MN[mcm2]+' '+mcy);
+  const g=document.getElementById('mc-grid'); g.innerHTML='';
+  const today=new Date(); today.setHours(0,0,0,0);
+  const f=new Date(mcy,mcm2,1).getDay();
+  const dim=new Date(mcy,mcm2+1,0).getDate();
+  const dip=new Date(mcy,mcm2,0).getDate();
+  for(let i=0;i<f;i++){const c=document.createElement('div');c.className='mc ot';c.textContent=dip-f+1+i;g.appendChild(c);}
+  for(let d=1;d<=dim;d++){
+    const dt=new Date(mcy,mcm2,d);const ds=fd(dt);
+    const c=document.createElement('div'); c.className='mc';
+    c.textContent=d;
+    if(dt<today) c.classList.add('dis');
+    if(dt.getTime()===today.getTime()) c.classList.add('tod');
+    if(reservations.some(r=>r.date===ds)) c.classList.add('hr');
+    g.appendChild(c);
+  }
+  const rem=(7-(f+dim)%7)%7;
+  for(let d=1;d<=rem;d++){const c=document.createElement('div');c.className='mc ot';c.textContent=d;g.appendChild(c);}
+}
+
+// ── ADD BOOKING ───────────────────────────────────────────────
+function checkConflict(){
+  const sp=document.getElementById('a-sp').value;
+  const dt=document.getElementById('a-dt').value;
+  const st=document.getElementById('a-st').value;
+  const en=document.getElementById('a-en').value;
+  const err=document.getElementById('a-err');const ok=document.getElementById('a-ok');
+  err.classList.add('hidden'); ok.classList.add('hidden');
+  if(!sp||!dt||!st||!en) return;
+  if(st>=en){document.getElementById('a-em').textContent='End time must be after start time.';err.classList.remove('hidden');return;}
+  const cf=reservations.find(r=>r.date===dt&&r.sport===sp&&ov(st,en,r.startTime,r.endTime));
+  if(cf){document.getElementById('a-em').innerHTML=`Conflicts with <strong>${cf.name}</strong> (${f12(cf.startTime)} – ${f12(cf.endTime)}).`;err.classList.remove('hidden');}
+  else ok.classList.remove('hidden');
+}
+function submitAdd(){
+  const sp=document.getElementById('a-sp').value;
+  const dt=document.getElementById('a-dt').value;
+  const st=document.getElementById('a-st').value;
+  const en=document.getElementById('a-en').value;
+  const nm=document.getElementById('a-nm').value.trim();
+  const ph=document.getElementById('a-ph').value.trim();
+  const px=document.getElementById('a-px').value||'1';
+  const nt=document.getElementById('a-nt').value.trim();
+  if(!dt||!st||!en||!nm||!ph){showM('err','Missing Fields','Please fill in all required fields.');return;}
+  if(st>=en){showM('err','Invalid Time','End time must be after start time.');return;}
+  const cf=reservations.find(r=>r.date===dt&&r.sport===sp&&ov(st,en,r.startTime,r.endTime));
+  if(cf){showM('err','Conflict',`Time overlaps with <strong>${cf.name}</strong>'s booking.`);return;}
+  reservations.push({id:Date.now(),sport:sp,date:dt,startTime:st,endTime:en,name:nm,phone:ph,participants:px,notes:nt,source:'caretaker',createdAt:new Date().toISOString()});
+  save(); renderDash();
+  ['a-dt','a-st','a-en','a-nm','a-ph','a-nt'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('a-px').value='1';
+  document.getElementById('a-ok').classList.add('hidden');
+  showM('ok','Booking Added',`<strong>${nm}</strong> — ${SP[sp].label} on ${fmtD2(dt)} from ${f12(st)} to ${f12(en)}.`);
+  nav('all');
+}
+
+// ── VIEW / DELETE ─────────────────────────────────────────────
+function viewBk(id){
+  const r=reservations.find(x=>x.id===id); if(!r) return;
+  const s=SP[r.sport]; const ip=new Date(r.date+'T23:59:00')<new Date();
+  const src=r.source==='caretaker'?'<span class="bg bg-y"><i class="fa-solid fa-shield-halved fa-xs"></i> Added by Staff</span>':'<span class="bg bg-g"><i class="fa-solid fa-person-running fa-xs"></i> Client Booking</span>';
+  document.getElementById('mb').innerHTML=`
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem">
+      <div class="f" style="font-size:1.2rem;font-weight:700;color:var(--F)">Booking Details</div>
+      <button onclick="cm()" style="width:28px;height:28px;border-radius:7px;border:1.5px solid var(--S);background:#fff;cursor:pointer;color:var(--A)"><i class="fa-solid fa-xmark fa-sm"></i></button>
+    </div>
+    <div style="background:${s.bg};border:1px solid ${s.color}22;border-radius:13px;padding:.9rem;display:flex;align-items:center;gap:10px;margin-bottom:1rem">
+      <div style="width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:${s.color}"><i class="${s.fa}"></i></div>
+      <div style="flex:1"><div style="font-weight:800;color:var(--F)">${s.label}</div><div style="font-size:.73rem;color:var(--A)">${s.court}</div></div>
+      <span class="bg ${ip?'bg-a':'bg-g'}">${ip?'Past':'Upcoming'}</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem">
+      ${dr('fa-user','Name',r.name)}${dr('fa-phone','Phone',r.phone)}
+      ${dr('fa-calendar','Date',fmtD2(r.date))}${dr('fa-clock','Time',f12(r.startTime)+' – '+f12(r.endTime))}
+      ${dr('fa-users','Participants',r.participants+' pax')}${dr('fa-tag','Source',r.source==='caretaker'?'Staff Added':'Client Booking')}
+    </div>
+    <div style="display:flex;gap:.5rem">
+      <button onclick="cm();setTimeout(()=>delBk(${r.id}),50);" class="bs bdr" style="flex:1;justify-content:center;padding:.58rem"><i class="fa-solid fa-trash-can fa-xs"></i> Cancel Booking</button>
+      <button onclick="cm()" class="bs bo" style="flex:1;justify-content:center;padding:.58rem"><i class="fa-solid fa-xmark fa-xs"></i> Close</button>
+    </div>`;
+  document.getElementById('ov').classList.add('on');
+}
+function dr(ic,lb,v){return`<div style="background:var(--M);border-radius:9px;padding:.55rem .75rem"><div style="font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--A);margin-bottom:.18rem"><i class="fa-solid ${ic}" style="color:var(--J)"></i> ${lb}</div><div style="font-weight:700;font-size:.82rem;color:var(--K)">${v}</div></div>`;}
+
+function delBk(id){
+  const r=reservations.find(x=>x.id===id); if(!r) return;
+  const s=SP[r.sport];
+  confirmModal(
+    'Cancel This Reservation?',
+    `<div style="background:${s.bg};border:1px solid ${s.color}22;border-radius:12px;padding:.85rem;margin:.75rem 0;display:flex;align-items:center;gap:10px">
+      <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;color:${s.color}"><i class="${s.fa}"></i></div>
+      <div><div style="font-weight:700;font-size:.85rem;color:var(--K)">${r.name}</div><div style="font-size:.73rem;color:var(--A)">${s.label} · ${fmtD2(r.date)} · ${f12(r.startTime)}–${f12(r.endTime)}</div></div>
+    </div>This action cannot be undone. The court slot will become available again.`,
+    'fa-solid fa-calendar-xmark','var(--RL)','var(--R)',
+    'Yes, Cancel Booking','fa-solid fa-xmark',
+    ()=>{
+      reservations=reservations.filter(x=>x.id!==id); save(); renderDash();
+      const cp=document.getElementById('pg-title').textContent;
+      if(cp==='All Bookings') renderAll();
+      if(cp==="Today's Schedule") renderSched();
+      if(cp==='Court Status') renderCourts();
+    }
+  );
+}
+
+// ── CONFIRM MODAL HELPER ──────────────────────────────────────
+function confirmModal(title, body, icon, iconBg, iconColor, confirmLabel, confirmIcon, onConfirm){
+  document.getElementById('mb').innerHTML=`
+    <div style="text-align:center;padding:.35rem 0">
+      <div style="width:52px;height:52px;border-radius:16px;margin:0 auto .9rem;
+        background:${iconBg};display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:${iconColor}">
+        <i class="${icon}"></i>
+      </div>
+      <div class="f" style="font-size:1.25rem;font-weight:900;color:var(--F);margin-bottom:.4rem">${title}</div>
+      <div style="font-size:.83rem;color:var(--A);line-height:1.65;margin-bottom:1.2rem">${body}</div>
+      <div style="display:flex;gap:.6rem">
+        <button onclick="cm()" class="bs bo" style="flex:1;justify-content:center;padding:.62rem">
+          <i class="fa-solid fa-arrow-left fa-xs"></i> Go Back
+        </button>
+        <button onclick="(${onConfirm.toString()})();cm();" class="bs bdr" style="flex:1;justify-content:center;padding:.62rem;background:var(--RL);color:var(--R);border:1px solid rgba(153,27,27,.2)">
+          <i class="${confirmIcon} fa-xs"></i> ${confirmLabel}
+        </button>
+      </div>
+    </div>`;
+  document.getElementById('ov').classList.add('on');
+}
+function confirmClearAll(){
+  if(!reservations.length){showM('err','No Bookings','There are no reservations to delete.');return;}
+  confirmModal(
+    'Clear All Reservations?',
+    `This will permanently delete all <strong>${reservations.length} reservation${reservations.length!==1?'s':''}</strong>. This action cannot be undone and will affect all courts.`,
+    'fa-solid fa-trash-can','var(--RL)','var(--R)',
+    'Delete All','fa-solid fa-trash-can',
+    ()=>{reservations=[];save();renderDash();renderAll();}
+  );
+}
+function showM(type,title,body){
+  const ok=type==='ok';
+  document.getElementById('mb').innerHTML=`
+    <div style="text-align:center;padding:.35rem 0">
+      <div style="width:50px;height:50px;border-radius:15px;margin:0 auto .9rem;background:${ok?'#dcfce7':'var(--RL)'};display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:${ok?'#16a34a':'var(--R)'}"><i class="fa-solid ${ok?'fa-circle-check':'fa-circle-exclamation'}"></i></div>
+      <div class="f" style="font-size:1.3rem;font-weight:900;color:var(--F);margin-bottom:.35rem">${title}</div>
+      <div style="font-size:.83rem;color:var(--A);line-height:1.65;margin-bottom:1.1rem">${body}</div>
+      <button onclick="cm()" style="width:100%;padding:.65rem;border-radius:10px;border:none;cursor:pointer;background:${ok?'var(--F)':'var(--RL)'};color:${ok?'#fff':'var(--R)'};font-weight:700;font-size:.84rem;font-family:'DM Sans',sans-serif">${ok?'✓ Done':'✕ Close'}</button>
+    </div>`;
+  document.getElementById('ov').classList.add('on');
+}
+function cm(){document.getElementById('ov').classList.remove('on');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cm();});
+
+// ── UTILS ─────────────────────────────────────────────────────
+function fd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function fmtD2(s){return new Date(s+'T00:00:00').toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});}
+function f12(t){const[h,m]=t.split(':').map(Number);return`${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`;}
+function ov(s1,e1,s2,e2){return s1<e2&&s2<e1;}
+function setT(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
+
+// ── BOOT ──────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>

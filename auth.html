@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Caretaker Auth — Maragusan Court Reserve</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+:root{
+  --F:#14532d;--E:#166534;--J:#22c55e;
+  --I:#fafaf9;--S:#e7e5e4;--M:#f5f5f4;
+  --K:#1c1917;--A:#78716c;--R:#991b1b;--RL:#fef2f2;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;min-height:100vh;
+  background:linear-gradient(135deg,#071a0c 0%,#0f2d1a 45%,#071a0c 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;}
+.f{font-family:'Fraunces',serif;}
+
+/* decorative bg */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 55% at 20% 20%,rgba(34,197,94,.12),transparent 60%),
+  radial-gradient(ellipse 50% 50% at 80% 80%,rgba(20,83,45,.25),transparent 55%);}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(34,197,94,.04) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(34,197,94,.04) 1px,transparent 1px);
+  background-size:48px 48px;}
+
+/* CARD */
+.card{position:relative;z-index:10;background:#fff;border-radius:26px;
+  width:100%;max-width:460px;box-shadow:0 32px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);
+  overflow:hidden;}
+.card-header{background:linear-gradient(135deg,var(--F),var(--E));padding:2rem 2.5rem;text-align:center;position:relative;}
+.card-header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:rgba(34,197,94,.3);}
+.logo-ring{width:66px;height:66px;border-radius:20px;background:rgba(255,255,255,.12);
+  border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1.6rem;margin:0 auto 1rem;box-shadow:0 4px 20px rgba(0,0,0,.25);}
+.card-title{font-family:'Fraunces',serif;font-size:1.75rem;font-weight:900;color:#fff;line-height:1.1;margin-bottom:.3rem;}
+.card-sub{font-size:.8rem;color:rgba(255,255,255,.65);}
+.staff-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,.15);
+  border:1px solid rgba(251,191,36,.3);border-radius:20px;padding:.25rem .85rem;
+  font-size:.65rem;font-weight:800;letter-spacing:.07em;color:#fbbf24;margin-top:.75rem;}
+
+/* TABS */
+.tab-row{display:flex;background:var(--M);padding:.35rem;gap:.35rem;}
+.tab{flex:1;padding:.55rem;border-radius:9px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;
+  font-weight:700;font-size:.82rem;transition:all .2s;color:var(--A);background:transparent;
+  display:flex;align-items:center;justify-content:center;gap:6px;}
+.tab.active{background:#fff;color:var(--F);box-shadow:0 2px 8px rgba(0,0,0,.1);}
+
+/* FORM AREA */
+.form-area{padding:1.75rem 2.25rem;}
+.fl{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--A);
+  margin-bottom:5px;display:flex;align-items:center;gap:5px;}
+.fw{position:relative;}
+.fw .ic{position:absolute;left:.78rem;top:50%;transform:translateY(-50%);
+  color:var(--A);font-size:.76rem;opacity:.45;pointer-events:none;}
+.fi{width:100%;background:var(--I);border:1.5px solid var(--S);border-radius:11px;
+  padding:.62rem .85rem .62rem 2.25rem;color:var(--K);font-family:'DM Sans',sans-serif;
+  font-size:.88rem;outline:none;transition:all .18s;}
+.fi:focus{border-color:var(--J);box-shadow:0 0 0 3px rgba(34,197,94,.1);background:#fff;}
+.fi::placeholder{color:rgba(120,113,108,.4);}
+.fi-right{padding-left:.85rem;padding-right:2.5rem;}
+
+/* PASSWORD STRENGTH */
+.strength-bar{height:3px;border-radius:10px;background:var(--S);overflow:hidden;margin-top:5px;}
+.strength-fill{height:100%;border-radius:10px;transition:all .3s;}
+.strength-label{font-size:.62rem;font-weight:700;margin-top:3px;}
+
+/* BUTTON */
+.btn{width:100%;padding:.75rem;border-radius:12px;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-weight:800;font-size:.88rem;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:all .22s;}
+.btn-main{background:linear-gradient(135deg,var(--F),var(--E));color:#fff;
+  box-shadow:0 4px 16px rgba(20,83,45,.3);}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(20,83,45,.38);}
+.btn-main:active{transform:translateY(0);}
+
+/* ALERTS */
+.alert{border-radius:10px;padding:.62rem .9rem;font-size:.78rem;font-weight:600;
+  display:flex;align-items:flex-start;gap:7px;margin-bottom:.75rem;}
+.alert i{margin-top:1px;flex-shrink:0;}
+.alert-err{background:var(--RL);border:1px solid rgba(153,27,27,.2);color:var(--R);}
+.alert-ok{background:#f0fdf4;border:1px solid #86efac;color:#15803d;}
+.alert-info{background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;}
+.alert-warn{background:#fef3c7;border:1px solid #fde68a;color:#92400e;}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:.75rem;margin:.85rem 0;color:var(--A);font-size:.72rem;font-weight:600;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--S);}
+
+/* FOOTER LINK */
+.back-link{position:relative;z-index:10;margin-top:1.5rem;text-align:center;
+  font-size:.78rem;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:6px;justify-content:center;}
+.back-link a{color:rgba(255,255,255,.7);text-decoration:none;font-weight:600;transition:color .15s;}
+.back-link a:hover{color:#fff;}
+
+/* SHOW PASSWORD TOGGLE */
+.pw-toggle{position:absolute;right:.78rem;top:50%;transform:translateY(-50%);
+  border:none;background:transparent;cursor:pointer;color:var(--A);font-size:.82rem;
+  opacity:.5;transition:opacity .15s;padding:.2rem;}
+.pw-toggle:hover{opacity:.85;}
+
+/* ACCOUNTS LIST (admin only) */
+.acc-row{display:flex;align-items:center;gap:10px;padding:.65rem .85rem;
+  border-radius:10px;border:1.5px solid var(--S);background:var(--I);margin-bottom:.5rem;}
+.acc-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;color:#fff;font-weight:800;font-size:.82rem;flex-shrink:0;}
+.acc-role{font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .5rem;border-radius:6px;}
+
+/* ANIM */
+@keyframes slideIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.slide-in{animation:slideIn .3s ease both;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.shake{animation:shake .3s ease;}
+</style>
+</head>
+<body>
+
+<div class="card slide-in">
+  <!-- HEADER -->
+  <div class="card-header">
+    <div class="logo-ring"><i class="fa-solid fa-shield-halved"></i></div>
+    <div class="card-title">Caretaker Portal</div>
+    <div class="card-sub">Maragusan Court Reserve · Davao de Oro</div>
+    <div class="staff-pill"><i class="fa-solid fa-user-tie fa-xs"></i> Staff & Caretaker Access Only</div>
+  </div>
+
+  <!-- NO TABS: Login only -->
+
+  <!-- ── LOGIN FORM ── -->
+  <div class="form-area" id="panel-login">
+    <div class="alert alert-info" style="margin-bottom:1rem">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>Staff access only. Players should <a href="reserve.html" style="color:var(--F);font-weight:700;text-decoration:underline">book a court here</a>.</span>
+    </div>
+
+    <div id="login-err" class="alert alert-err hidden">
+      <i class="fa-solid fa-circle-exclamation"></i> <span id="login-err-msg">Invalid username or password.</span>
+    </div>
+    <div id="login-ok" class="alert alert-ok hidden">
+      <i class="fa-solid fa-circle-check"></i> Login successful! Redirecting to dashboard...
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:.85rem">
+      <div>
+        <div class="fl"><i class="fa-solid fa-user"></i> Username or Email</div>
+        <div class="fw"><i class="fa-solid fa-user ic"></i><input class="fi" type="text" id="l-user" placeholder="your username" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      </div>
+      <div>
+        <div class="fl"><i class="fa-solid fa-lock"></i> Password</div>
+        <div class="fw">
+          <i class="fa-solid fa-lock ic"></i>
+          <input class="fi fi-right" type="password" id="l-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+          <button class="pw-toggle" onclick="togglePw('l-pass',this)" type="button" tabindex="-1"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;font-size:.75rem">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--A)">
+          <input type="checkbox" id="l-remember" style="accent-color:var(--F);width:14px;height:14px"/> Remember me
+        </label>
+      </div>
+      <button class="btn btn-main" onclick="doLogin()">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+      </button>
+    </div>
+
+    <div style="text-align:center;margin-top:.5rem">
+      <div style="font-size:.68rem;color:var(--A);background:var(--M);border-radius:8px;padding:.5rem .75rem;display:inline-block">
+        <i class="fa-solid fa-circle-info" style="color:var(--J)"></i> Default admin: <strong>admin</strong> / <strong>Admin@1234</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BACK LINK -->
+<div class="back-link">
+  <i class="fa-solid fa-arrow-left fa-xs"></i>
+  <a href="index.html">Back to Homepage</a>
+  <span style="opacity:.3">·</span>
+  <a href="reserve.html">Client Booking Portal</a>
+</div>
+
+<script>
+// ── CONSTANTS ─────────────────────────────────────────────────
+const ADMIN_KEY = 'MARAGUSAN2026'; // Secret key required to register as admin
+const ACCOUNTS_KEY = 'mara_ct_accounts';
+const SESSION_KEY  = 'mara_ct_session';
+
+// ── INIT ACCOUNTS ─────────────────────────────────────────────
+// Create default admin account if none exist
+function getAccounts(){
+  const raw = localStorage.getItem(ACCOUNTS_KEY);
+  if(!raw){
+    const defaults = [{
+      id: 1,
+      username: 'admin',
+      password: hashPw('Admin@1234'),
+      firstName: 'Admin',
+      lastName: 'Caretaker',
+      email: 'admin@maragusancourt.ph',
+      phone: '+63 123 456 7890',
+      role: 'admin',
+      createdAt: new Date().toISOString(),
+    }];
+    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(defaults));
+    return defaults;
+  }
+  return JSON.parse(raw);
+}
+function saveAccounts(accounts){ localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); }
+
+// Simple deterministic hash (not cryptographic, just for demo)
+function hashPw(pw){
+  let hash = 0;
+  for(let i=0; i<pw.length; i++) hash = ((hash<<5)-hash)+pw.charCodeAt(i), hash|=0;
+  return 'h_'+Math.abs(hash).toString(36)+'_'+pw.length;
+}
+
+// ── CLEAR ALERTS ──────────────────────────────────────────────
+function clearAlerts(){
+  ['login-err','login-ok'].forEach(id=>{
+    document.getElementById(id)?.classList.add('hidden');
+  });
+}
+
+// ── SHOW / HIDE PASSWORD ──────────────────────────────────────
+function togglePw(inputId, btn){
+  const inp = document.getElementById(inputId);
+  const isText = inp.type === 'text';
+  inp.type = isText ? 'password' : 'text';
+  btn.innerHTML = isText ? '<i class="fa-solid fa-eye"></i>' : '<i class="fa-solid fa-eye-slash"></i>';
+}
+
+
+// ── LOGIN ─────────────────────────────────────────────────────
+function doLogin(){
+  const user = document.getElementById('l-user').value.trim();
+  const pass = document.getElementById('l-pass').value;
+  const remember = document.getElementById('l-remember').checked;
+  const errEl = document.getElementById('login-err');
+  const okEl  = document.getElementById('login-ok');
+  const errMsg = document.getElementById('login-err-msg');
+
+  errEl.classList.add('hidden'); okEl.classList.add('hidden');
+
+  if(!user||!pass){
+    errMsg.textContent = 'Please fill in both fields.';
+    errEl.classList.remove('hidden');
+    document.querySelector('.card').classList.add('shake');
+    setTimeout(()=>document.querySelector('.card').classList.remove('shake'),300);
+    return;
+  }
+
+  const accounts = getAccounts();
+  const found = accounts.find(a =>
+    (a.username.toLowerCase()===user.toLowerCase() || a.email?.toLowerCase()===user.toLowerCase()) &&
+    a.password === hashPw(pass)
+  );
+
+  if(!found){
+    errMsg.textContent = 'Incorrect username or password.';
+    errEl.classList.remove('hidden');
+    document.getElementById('l-pass').value='';
+    document.querySelector('.card').classList.add('shake');
+    setTimeout(()=>document.querySelector('.card').classList.remove('shake'),300);
+    return;
+  }
+
+  // Save session
+  const session = { id: found.id, username: found.username, firstName: found.firstName,
+    lastName: found.lastName, role: found.role, loginAt: new Date().toISOString() };
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  if(remember) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+
+  okEl.classList.remove('hidden');
+  setTimeout(()=>{ window.location.href='caretaker.html'; }, 900);
+}
+
+
+// ── CHECK EXISTING SESSION ────────────────────────────────────
+function checkSession(){
+  const session = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
+  if(session){
+    try{
+      const s = JSON.parse(session);
+      const accounts = getAccounts();
+      if(accounts.find(a=>a.id===s.id)){
+        window.location.href='caretaker.html';
+        return true;
+      }
+    }catch(e){}
+  }
+  return false;
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+if(!checkSession()) getAccounts();
+</script>
+</body>
+</html>
